@@ -256,6 +256,28 @@
     <div class="price"><strong>$19.90</strong><span data-zh="月度套餐 · 拟定价格，含传感器和基础服务">monthly plan · proposed, sensors + basic service</span></div>
     <div class="price"><strong>$336.8K</strong><span data-zh="首年收入情景">first-year revenue scenario</span></div>
   </div>
+  <div class="sim" id="sim">
+    <h3 class="sub" data-zh="自己调一调：首年收入情景">Try it: adjust the first-year scenario</h3>
+    <div class="sim-grid">
+      <div class="sim-controls">
+        <div class="sim-row"><label for="sim-homes" data-zh="付费家庭数">Paying households</label><output id="sim-homes-out" for="sim-homes">2,000</output></div>
+        <input type="range" id="sim-homes" min="500" max="5000" step="100" value="2000">
+        <div class="sim-row"><label for="sim-months" data-zh="平均付费月数">Average paid months</label><output id="sim-months-out" for="sim-months">6</output></div>
+        <input type="range" id="sim-months" min="1" max="12" step="1" value="6">
+      </div>
+      <div class="sim-result" aria-live="polite">
+        <span class="sim-label" data-zh="首年收入（情景）">First-year revenue (scenario)</span>
+        <strong id="sim-total">$336.8K</strong>
+        <div class="sim-bar" aria-hidden="true"><i id="sim-bar-readers"></i><i id="sim-bar-plans"></i></div>
+        <ul class="sim-legend">
+          <li><span class="sw readers" aria-hidden="true"></span><span data-zh="读取器">Readers</span><b id="sim-readers">$98.0K</b></li>
+          <li><span class="sw plans" aria-hidden="true"></span><span data-zh="订阅套餐">Monthly plans</span><b id="sim-plans">$238.8K</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" data-zh="读取器 $49、月度套餐 $19.90 均为拟定价格。这只是演示算术关系，不是预测。">Reader $49 and plan $19.90 per month are proposed prices. This shows the arithmetic, not a forecast.</p>
+  </div>
+
   <div class="split even">
     <div class="calc">
       <h3 class="sub" data-zh="首年收入情景怎么算">How the first-year scenario adds up</h3>
@@ -326,35 +348,35 @@
   <h2 id="team-title" data-zh="五名成都高中生，五个研究方向。">Five high school students in Chengdu, five research areas.</h2>
   <div class="team">
     <article class="member">
-      <span class="avatar" aria-hidden="true">A</span>
+      <span class="avatar" aria-hidden="true" data-zh="贺">HS</span>
       <h3 data-zh="贺思瑗">He Siyuan</h3>
       <p class="meta" data-zh="成都金苹果锦城第一中学 · 11 年级">Chengdu Golden Apple Jincheng No. 1 Secondary School · Grade 11</p>
       <p class="role" data-zh="生物统计与计算研究">Biostatistics &amp; Computational Research</p>
       <p data-zh="唾液葡萄糖与血糖的相关性、传感器性能指标、校准方法与验证研究设计。">Saliva–blood glucose correlation, sensor performance metrics, calibration methods and validation study design.</p>
     </article>
     <article class="member">
-      <span class="avatar" aria-hidden="true">B</span>
-      <h3 data-zh="张涛栎（Toby）">Toby Zhang</h3>
+      <span class="avatar" aria-hidden="true" data-zh="张">ZT</span>
+      <h3 data-zh="张涛栎">Zhang Taoli</h3>
       <p class="meta" data-zh="成都金苹果锦城第一中学 · 9 年级">Chengdu Golden Apple Jincheng No. 1 Secondary School · Grade 9</p>
       <p class="role" data-zh="生物传感与生物化学">Biosensor &amp; Biochemistry</p>
       <p data-zh="酶法与非酶法葡萄糖传感、电极与柔性基底材料、适合口内佩戴的技术路线。">Enzymatic vs. non-enzymatic sensing, electrode and flexible substrate materials, routes suited to oral wear.</p>
     </article>
     <article class="member">
-      <span class="avatar" aria-hidden="true">C</span>
+      <span class="avatar" aria-hidden="true" data-zh="李">LY</span>
       <h3 data-zh="李映宸">Li Yingchen</h3>
       <p class="meta" data-zh="成都贝赛思双语学校 · 9 年级">BASIS Bilingual School Chengdu · Grade 9</p>
       <p class="role" data-zh="生物学可行性">Biological Feasibility</p>
       <p data-zh="唾液成分，pH、进食和流速对读数的影响，采样方式，以及口腔材料的生物相容性。">Saliva composition, effects of pH, food and flow rate, sampling methods, and biocompatibility of oral materials.</p>
     </article>
     <article class="member">
-      <span class="avatar" aria-hidden="true">D</span>
+      <span class="avatar" aria-hidden="true" data-zh="何">HX</span>
       <h3 data-zh="何欣宜">He Xinyi</h3>
       <p class="meta" data-zh="成都七中国际部 · 10 年级">Chengdu No.7 High School International Dept. · Grade 10</p>
       <p class="role" data-zh="现有技术与创新性">Existing Technologies &amp; Innovation</p>
       <p data-zh="已发表的唾液葡萄糖设备、口腔佩戴式与柔性传感技术、相关专利，以及 Glyvia 的创新点哪些还需证明。">Published saliva glucose devices, oral and flexible sensing, related patents, and which Glyvia claims still need proof.</p>
     </article>
     <article class="member">
-      <span class="avatar" aria-hidden="true">E</span>
+      <span class="avatar" aria-hidden="true" data-zh="陈">CX</span>
       <h3 data-zh="陈星宇">Chen Xingyu</h3>
       <p class="meta" data-zh="成都七中国际部 · 10 年级">Chengdu No.7 High School International Dept. · Grade 10</p>
       <p class="role" data-zh="商业与市场研究">Business &amp; Market Research</p>

@@ -118,3 +118,62 @@ setupMobileMenu();
 setupLanguageSwitcher();
 setupNavHighlight();
 setupGanttToday();
+// First-year revenue scenario: readers ($49) + monthly plans ($19.90 x paid months).
+function setupScenario() {
+  const homes = document.getElementById('sim-homes');
+  const months = document.getElementById('sim-months');
+  if (!homes || !months) return;
+
+  const READER = 49;
+  const PLAN = 19.9;
+  const money = (n) => (n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : `$${(n / 1e3).toFixed(1)}K`);
+  const $ = (id) => document.getElementById(id);
+
+  function update() {
+    const h = Number(homes.value);
+    const m = Number(months.value);
+    const readers = h * READER;
+    const plans = h * m * PLAN;
+    const total = readers + plans;
+
+    $('sim-homes-out').textContent = h.toLocaleString('en-US');
+    $('sim-months-out').textContent = String(m);
+    $('sim-total').textContent = money(total);
+    $('sim-readers').textContent = money(readers);
+    $('sim-plans').textContent = money(plans);
+    $('sim-bar-readers').style.width = `${(readers / total) * 100}%`;
+    $('sim-bar-plans').style.width = `${(plans / total) * 100}%`;
+    for (const slider of [homes, months]) {
+      const p = (slider.value - slider.min) / (slider.max - slider.min);
+      slider.style.setProperty('--fill', `${(p * 100).toFixed(1)}%`);
+    }
+  }
+
+  homes.addEventListener('input', update);
+  months.addEventListener('input', update);
+  update();
+}
+
+// Content eases in as it scrolls into view. Skipped when the reader prefers reduced motion.
+function setupReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const items = [...document.querySelectorAll('main .section > *, .hero-copy, .hero-figure')];
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+  document.documentElement.classList.add('js-reveal');
+  for (const item of items) {
+    item.classList.add('reveal');
+    observer.observe(item);
+  }
+}
+
+setupScenario();
+setupReveal();
