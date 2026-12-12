@@ -107,4 +107,4 @@ new ResizeObserver(()=>parent.postMessage({glyviaHeight:Math.ceil($('main').getB
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();markers()}});
 new IntersectionObserver(([e])=>{if(!e.isIntersecting&&playing){pause();markers()}}).observe(stage)
 }
-if(M)start();else{let script=document.createElement('script');script.src='fallback.js';script.onload=start;document.body.append(script)}
+if(M)start();else{let script=document.createElement('script');script.src='fallback.js?v=peach1';script.onload=start;document.body.append(script)}
