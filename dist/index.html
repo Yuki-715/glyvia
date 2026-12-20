@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>if(new URLSearchParams(location.search).get("lang")==="zh")document.documentElement.lang="zh-CN";</script>
-  <title data-zh="Glyvia 糖序｜免扎针唾液葡萄糖监测">Glyvia | Needle-free saliva glucose monitoring</title>
-  <meta name="description" content="Glyvia is a student research concept for needle-free glucose monitoring through an in-mouth saliva sensor. Conrad Challenge 2026–2027." data-zh-content="Glyvia 糖序是一个学生研究项目：用口内唾液传感器做免扎针的葡萄糖监测。康莱德挑战赛 2026–2027。">
-  <meta name="theme-color" content="#0b0a12">
+  <title data-zh="Glyvia 糖序｜无针唾液葡萄糖传感">Glyvia | Needle-free saliva glucose sensing</title>
+  <meta name="description" content="Explore Glyvia, a student-designed oral sensor concept for tracking glucose in saliva. Try the interactive 3D model and the companion app preview." data-zh-content="糖序是一款研发中的口内唾液葡萄糖传感器。通过交互式三维动画和手机界面，了解它如何采样、感测并记录变化。">
+  <meta name="theme-color" content="#fffaf5">
   <meta property="og:title" content="Glyvia | Check More. Worry Less.">
-  <meta property="og:description" content="Needle-free glucose monitoring through intelligent saliva sensing. A Conrad Challenge 2026–2027 project.">
+  <meta property="og:description" content="Explore a needle-free approach to tracking glucose in saliva. A Conrad Challenge 2026–2027 project.">
   <meta property="og:image" content="https://glyvia.us/assets/oral-sensor.jpg">
   <meta property="og:url" content="https://glyvia.us/">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=story1">
 </head>
 <body>
 <a class="skip" href="#main" data-zh="跳到主要内容">Skip to content</a>
@@ -25,10 +25,8 @@
   </a>
   <nav id="site-nav" class="nav" aria-label="Sections" data-zh-label="章节">
     <a href="#problem" data-zh="问题">Problem</a>
-    <a href="#solution" data-zh="方案">Solution</a>
-    <a href="#validation" data-zh="验证">Validation</a>
-    <a href="#business" data-zh="商业模式">Business</a>
-    <a href="#roadmap" data-zh="路线图">Roadmap</a>
+    <a href="#product" data-zh="产品">Product</a>
+    <a href="#science" data-zh="科学原理">Science</a>
     <a href="#team" data-zh="团队">Team</a>
   </nav>
   <div class="language" role="group" aria-label="Language" data-zh-label="语言" hidden>
@@ -43,379 +41,153 @@
 <main id="main">
 <section id="top" class="hero">
   <div class="hero-copy">
-    <p class="stage"><span class="dot"></span><span data-zh="学生研究项目 · 研究阶段">Student research concept · Research phase</span></p>
+    <p class="stage"><span class="dot"></span><span data-zh="糖序 · 无针唾液传感">Glyvia · Needle-free saliva sensing</span></p>
     <h1><span data-zh="多测一点，">Check More.</span><br><span class="grad" data-zh="少忧一点。">Worry Less.</span></h1>
-    <p class="lead" data-zh="Glyvia 是一款构想中的柔性口内传感器：在口腔里采集唾液，读取葡萄糖信号，再把读数无线发送到手机。全程不用扎针。">Glyvia is a concept for a flexible in-mouth sensor that samples saliva, reads its glucose signal, and sends readings wirelessly to a phone. No needles involved.</p>
+    <p class="lead" data-zh="吃过早餐、再散个步，葡萄糖水平会怎么变？我们正在设计一枚口内传感器，让你在手机上查看唾液葡萄糖的变化，采样全程无需扎针。">What changes after breakfast or a morning walk? We’re designing an oral sensor that tracks glucose in saliva and sends the trend to your phone, without a needle.</p>
     <div class="actions">
-      <a class="btn primary" href="#solution" data-zh="看看工作原理">See how it works</a>
-      <a class="btn ghost" href="#team" data-zh="认识团队">Meet the team</a>
+      <a class="btn primary" href="#problem"><span data-zh="产品故事">Our story</span><span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="#explore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span data-zh="观看原理动画">Watch the demo</span></a>
     </div>
   </div>
   <figure class="hero-figure">
-    <img src="assets/oral-sensor.jpg" width="1320" height="990" alt="Concept render of a clear oral tray with a thin sensor chip on the palate side" data-zh-alt="概念渲染图：透明口内托盘，上颚一侧装有薄型传感芯片">
-    <figcaption data-zh="概念渲染图，并非实物样机">Concept render, not a working prototype</figcaption>
+    <img src="assets/oral-sensor.jpg" width="1320" height="990" alt="A transparent oral tray with a thin gold sensor" data-zh-alt="装有金色薄膜传感器的透明牙托" fetchpriority="high">
+    <figcaption data-zh="糖序口内传感器 · 概念图">Glyvia oral sensor · Concept render</figcaption>
   </figure>
 </section>
+
 <section id="problem" class="section" aria-labelledby="problem-title">
-  <p class="eyebrow">01 · <span data-zh="问题">The problem</span></p>
-  <h2 id="problem-title" data-zh="监测血糖，不该这么累。">Glucose monitoring should not be this hard to live with.</h2>
-  <div class="stats">
-    <div class="stat"><strong data-zh="5.89 亿">589M</strong><span data-zh="全球成人糖尿病患者（2024 年，20–79 岁）">adults with diabetes worldwide (2024, ages 20–79)</span></div>
-    <div class="stat"><strong data-zh="1.48 亿">148M</strong><span data-zh="其中在中国">of them in China</span></div>
-    <div class="stat"><strong data-zh="8.53 亿">853M</strong><span data-zh="预计 2050 年全球成人患者">projected worldwide by 2050</span></div>
+  <p class="eyebrow">01 · <span data-zh="问题">Problem</span></p>
+  <h2 id="problem-title" data-zh="想看清血糖变化，要扎几次针？">How many pricks does it take to see a trend?</h2>
+  <p class="intro" data-zh="早餐前测一次，能知道当时的血糖。想知道吃完早餐、出门走了一圈之后又有什么变化，就需要更多读数。">One check tells you your blood glucose before breakfast. To see what happens through the meal and the walk that follows, you need more than one reading.</p>
+  <div class="compare">
+    <article>
+      <svg viewBox="0 0 110 86" aria-hidden="true"><g transform="rotate(-17 48 41)"><rect x="25" y="6" width="46" height="60" rx="12"/><rect x="32" y="14" width="32" height="24" rx="4"/><path d="M37 27h5l4-6 5 10 4-5h4M44 66v13h8V66"/><circle cx="48" cy="51" r="5"/></g><path class="accent" d="M89 36q-7 11-7 14a7 7 0 0 0 14 0q0-3-7-14Z"/></svg>
+      <h3 data-zh="指尖采血，每次都得重新取样">Fingersticks take a fresh sample each time</h3>
+      <p data-zh="拿出采血笔和试纸，刺破指尖，取一滴血。想在散步后再测一次，就得把这套步骤再做一遍。">You need a lancet, a test strip and a drop of blood. To check again after the walk, you stop and repeat the whole process.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 110 86" aria-hidden="true"><path d="M11 53h88M11 61h88M11 77h88" stroke-dasharray="3 4"/><path d="M23 46h64v7H23zM30 46V34a25 14 0 0 1 50 0v12M30 34a25 14 0 0 0 50 0"/><ellipse cx="55" cy="32" rx="7" ry="4"/><path class="accent" d="M55 53v16l5 5M85 22q7 3 7 10m-5-18q13 4 14 18"/></svg>
+      <h3 data-zh="连续监测，仍需把传感丝置于皮下">Continuous monitors still go under the skin</h3>
+      <p data-zh="常见的连续葡萄糖监测仪（CGM）能自动记录趋势，但要把细小的传感丝留在皮下，测量组织间液中的葡萄糖。有人会介意植入时的刺痛，或贴片长时间贴在皮肤上的感觉。">A continuous glucose monitor (CGM) follows the trend automatically. Most use a tiny filament under the skin to measure glucose in interstitial fluid. Insertion and wearing an adhesive patch can be uncomfortable.</p>
+    </article>
   </div>
-  <p class="source" data-zh="来源：国际糖尿病联盟（IDF）《糖尿病地图集》第 11 版，2025 年">Source: International Diabetes Federation, IDF Diabetes Atlas, 11th edition, 2025</p>
-  <div class="cards three">
-    <article class="card">
-      <h3 data-zh="反复采样">Repeated sampling</h3>
-      <p data-zh="指尖采血每次读数都要扎一针，日复一日，负担不断累积。">Every fingerstick reading needs a fresh prick, and the burden adds up over years of daily testing.</p>
-    </article>
-    <article class="card">
-      <h3 data-zh="皮肤佩戴不适">Discomfort from skin wear</h3>
-      <p data-zh="连续血糖监测（CGM）要把传感器细丝插在皮下，一戴就是十几天。">Continuous glucose monitors (CGMs) keep a filament under the skin for up to two weeks at a time.</p>
-    </article>
-    <article class="card">
-      <h3 data-zh="长期费用高">Ongoing cost</h3>
-      <p data-zh="监测要持续一辈子，耗材费用由家庭长期承担。">Monitoring is lifelong, and households keep paying for consumables month after month.</p>
-    </article>
+  <a class="reference" href="https://www.nist.gov/how-do-you-measure-it/how-do-glucose-monitors-measure-sugar-levels-blood" data-zh="NIST · 血糖仪与 CGM 的测量方式 ↗">NIST · How glucose monitors work ↗</a>
+  <p class="bridge" data-zh="能不能让传感器直接接触唾液，反复读取葡萄糖信号，省去扎针这一步？">Could we take repeated readings without breaking the skin, using the saliva already in our mouths?</p>
+</section>
+
+<section id="product" class="section" aria-labelledby="product-title">
+  <p class="eyebrow">02 · <span data-zh="产品">Product</span></p>
+  <h2 id="product-title" data-zh="戴上糖序，在手机上看变化。">An oral sensor, paired with your phone.</h2>
+  <p class="intro" data-zh="糖序把柔性传感器装在透明牙托上。佩戴时，唾液自然接触感测面。我们的设计让芯片在一次佩戴期间多次读取信号，再把带有时间标记的读数无线传到手机。">Glyvia’s flexible sensor sits on a clear oral tray. Saliva flows over the sensing surface as you wear it. The chip is designed to take repeated readings during a single session and send them wirelessly to your phone.</p>
+  <div id="explore">
+    <iframe loading="lazy" src="explore/index.html?v=story1" title="Interactive Glyvia demonstration" data-zh-title="糖序交互式原理动画"></iframe>
+  </div>
+  <div id="app" class="app">
+    <div class="app-copy">
+      <p class="kicker" data-zh="糖序 App · 交互预览">Glyvia app · Interactive preview</p>
+      <h3 data-zh="把读数放回你的一天。">See the moments behind the curve.</h3>
+      <p data-zh="早餐前、早餐后、散步后，点选一个时刻，看看它在曲线上的位置。App 会把当时的读数、时间和活动记录放在一起，方便回顾。">Pick a moment to find it on the curve. The app pairs each saliva reading with a time and an activity, so you can look back at what you were doing.</p>
+      <div class="moments" role="group" aria-label="Select a moment" data-zh-label="选择查看时刻">
+        <button type="button" aria-pressed="false"><time>08:00</time><span data-zh="早餐前">Before breakfast</span></button>
+        <button type="button" aria-pressed="false"><time>08:45</time><span data-zh="早餐后">After breakfast</span></button>
+        <button type="button" aria-pressed="true"><time>09:41</time><span data-zh="散步后">After a walk</span></button>
+      </div>
+      <small data-zh="界面概念图 · 曲线为模拟的唾液葡萄糖数据。">Concept interface · Simulated salivary glucose data.</small>
+    </div>
+    <div class="phone" aria-live="polite">
+      <div class="status"><b>09:41</b><span></span><svg viewBox="0 0 54 14" aria-hidden="true"><path d="M2 12V9m5 3V6m5 6V3m5 9V1" stroke="currentColor" stroke-width="3"/><rect x="27" y="2" width="22" height="10" rx="3" stroke="currentColor" fill="none"/><path d="M30 5h16v4H30zm21 0h2v4h-2z" fill="currentColor"/></svg></div>
+      <div class="phone-brand"><img src="assets/mark.png" width="22" height="22" alt="">Glyvia <span data-zh="模拟数据">Demo data</span></div>
+      <p data-zh="唾液葡萄糖">Salivary glucose</p>
+      <div class="reading"><span>120.2</span> µM</div>
+      <div class="moment"><time>09:41</time> · <span>After a walk</span></div>
+      <svg class="curve" viewBox="0 0 260 155" role="img" aria-label="Simulated saliva glucose trend from 08:00 to 09:41, in micromoles per litre" data-zh-label="模拟唾液葡萄糖趋势，08:00 至 09:41，单位为微摩尔每升">
+        <defs><linearGradient id="shade" x2="0%" y2="100%"><stop stop-color="#ffa268" stop-opacity=".42"/><stop offset="1" stop-color="#ffa268" stop-opacity="0"/></linearGradient>
+        <path id="line" d="M10 94 Q28 95 38 83 T61 75 C78 70 93 32 117 29 C144 25 142 46 164 52 S192 81 213 78 S235 65 250 66"/></defs>
+        <path d="M10 14H250M10 50H250M10 86H250M10 122H250" stroke="#ffddc633"/>
+        <path fill="url(#shade)" d="M10 94 Q28 95 38 83 T61 75 C78 70 93 32 117 29 C144 25 142 46 164 52 S192 81 213 78 S235 65 250 66V122H10Z"/>
+        <use href="#line" fill="none" stroke="#ffad76" stroke-width="2.6"/>
+        <g id="cursor" transform="translate(250 66)"><path d="M0 0V56" stroke="#ffd6b5" stroke-dasharray="3 3"/><circle r="10" fill="#ffac7044"/><circle r="5" fill="#ffad76" stroke="#fff"/></g>
+        <g fill="#f3c7b2" font-size="12"><text x="1" y="144">08:00</text><text x="117" text-anchor="middle" y="144">08:45</text><text x="259" text-anchor="end" y="144">09:41</text></g>
+      </svg>
+      <div class="phone-info"><span data-zh="佩戴时长">Session length</span><b>1 h 41 min</b></div>
+      <div class="phone-info"><span data-zh="信号质量">Signal quality</span><b data-zh="稳定">Stable</b></div>
+    </div>
   </div>
 </section>
 
-<section id="alternatives" class="section" aria-labelledby="alt-title">
-  <p class="eyebrow">02 · <span data-zh="现有方式">Existing alternatives</span></p>
-  <h2 id="alt-title" data-zh="现有方式各有取舍。">Each current option makes a trade-off.</h2>
-  <div class="table-wrap">
-    <table class="compare">
-      <thead>
-        <tr>
-          <th scope="col"><span class="sr-only" data-zh="比较项">Feature</span></th>
-          <th scope="col" data-zh="指尖采血">Fingerstick</th>
-          <th scope="col">CGM</th>
-          <th scope="col" data-zh="实验室唾液检测">Lab saliva tests</th>
-          <th scope="col" class="ours">Glyvia <small data-zh="（目标）">(target)</small></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row" data-zh="样本">Sample</th><td data-zh="毛细血管血">Capillary blood</td><td data-zh="组织间液">Interstitial fluid</td><td data-zh="唾液">Saliva</td><td class="ours" data-zh="唾液">Saliva</td></tr>
-        <tr><th scope="row" data-zh="是否免扎针">Needle-free</th><td class="no" data-zh="否">No</td><td class="no" data-zh="否，皮下传感器">No, under-skin sensor</td><td class="yes" data-zh="是">Yes</td><td class="ours yes" data-zh="是">Yes</td></tr>
-        <tr><th scope="row" data-zh="读数方式">Readings</th><td data-zh="单次读数">Single readings</td><td data-zh="连续估算">Continuous estimates</td><td data-zh="外部采样后检测">External sampling</td><td class="ours" data-zh="口内重复读数">Repeated in-mouth readings</td></tr>
-        <tr><th scope="row" data-zh="居家使用">At home</th><td class="yes" data-zh="可以">Yes</td><td class="yes" data-zh="可以">Yes</td><td class="no" data-zh="需送检">No, lab-based</td><td class="ours yes" data-zh="可以">Yes</td></tr>
-        <tr><th scope="row" data-zh="月费用">Monthly cost</th><td data-zh="试纸和采血针">Strips and lancets</td><td data-zh="例：Stelo（美国）$89/月，2 个传感器，每个最长 15 天">e.g. Stelo (US): $89/month, 2 sensors up to 15 days each</td><td data-zh="按次计费">Per test</td><td class="ours" data-zh="拟定 $19.90/月">Proposed $19.90/month</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="source" data-zh="Stelo 价格为 Dexcom 美国官网月订阅价，与中国市场价格不能直接比较。Glyvia 一列均为设计目标或拟定价格，尚未验证。">Stelo price is Dexcom's US monthly subscription price and is not directly comparable to the Chinese market. All Glyvia figures are design targets or proposed prices and have not been validated.</p>
-</section>
-<section id="solution" class="section" aria-labelledby="solution-title">
-  <p class="eyebrow">03 · <span data-zh="我们的方案">Our solution</span></p>
-  <h2 id="solution-title" data-zh="一枚柔性口内传感器，无线读取唾液。">A flexible oral sensor with wireless saliva readings.</h2>
-  <div id="explore" style="margin:24px 0 32px;scroll-margin-top:108px">
-    <iframe loading="lazy" src="explore/index.html" title="Interactive Glyvia demonstration" style="display:block;width:100%;height:650px;border:0;border-radius:22px;background:#fff;box-shadow:0 8px 32px #7838160e,0 0 0 1px #78462824"></iframe>
-  </div>
-  <ol class="steps">
-    <li class="step">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24c6-8 12-11 16-9 2 1 3 1 4 0 1 1 2 1 4 0 4-2 10 1 16 9-6 9-13 13-20 13S10 33 4 24Z"/><path d="M10 24c9 3 19 3 28 0"/></svg>
-      <h3 data-zh="口内采样">In-mouth sampling</h3>
-      <p data-zh="传感面装在薄型口内托盘上，直接接触唾液。">The sensing surface sits on a thin oral tray and touches saliva directly.</p>
-    </li>
-    <li class="step">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><rect x="18" y="18" width="12" height="12" rx="3"/><path d="M18 5v6M24 5v6M30 5v6M18 37v6M24 37v6M30 37v6M5 18h6M5 24h6M5 30h6M37 18h6M37 24h6M37 30h6"/></svg>
-      <h3 data-zh="葡萄糖传感">Glucose sensing</h3>
-      <p data-zh="功能化传感层把葡萄糖相关的反应转换成电信号。">A functionalized sensing layer turns glucose-related reactions into an electrical signal.</p>
-    </li>
-    <li class="step">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="5"/><path d="M22 38h4"/><path d="M18 24h4l2-5 3 10 2-5h1"/></svg>
-      <h3 data-zh="手机读数">Mobile readings</h3>
-      <p data-zh="读数无线上传到手机，记录时间和读数质量。">Readings upload wirelessly to a phone with a timestamp and a quality flag.</p>
-    </li>
-  </ol>
-
-  <div class="split">
+<section id="science" class="section" aria-labelledby="science-title">
+  <p class="eyebrow">03 · <span data-zh="科学原理">Science</span></p>
+  <h2 id="science-title" data-zh="一滴唾液，怎样变成一条曲线？">How does a drop of saliva become a curve?</h2>
+  <div class="science-grid">
     <figure class="figure-card">
-      <img src="assets/sensor-layers.jpg" width="1160" height="870" loading="lazy" alt="Exploded concept view of three thin flexible layers: an encapsulation layer on top, a layer with gold electrode traces, and a flexible base" data-zh-alt="分层概念图：顶部封装层、中间带金色电极走线的传感层、底部柔性基底">
-      <figcaption data-zh="传感器分层概念图：封装层、电极与功能化传感层、柔性基底">Concept view of the sensor layers: encapsulation, electrodes with a functionalized sensing layer, and a flexible base</figcaption>
+      <img src="assets/sensor-layers.jpg" width="1160" height="870" loading="lazy" alt="Exploded view of the protective layer, gold electrodes and flexible base" data-zh-alt="分层示意图，依次为保护层、金色电极与柔性基底">
+      <figcaption data-zh="柔性传感器结构示意 · 保护层、电极与基底">Sensor concept · Protective layer, electrodes and flexible base</figcaption>
     </figure>
-    <div>
-      <h3 class="sub" data-zh="设计目标">Design targets</h3>
-      <dl class="targets">
-        <div><dt>≤ 90 s</dt><dd data-zh="得到首次唾液读数">to the first saliva reading</dd></div>
-        <div><dt>18 / min</dt><dd data-zh="数据上传频率">data uploads</dd></div>
-        <div><dt>&lt; 0.5 mm</dt><dd data-zh="传感器核心厚度">sensor core thickness</dd></div>
-      </dl>
-      <h3 class="sub" data-zh="关键指标目标">Key metric targets</h3>
-      <dl class="targets">
-        <div><dt>0.1 µM</dt><dd data-zh="检测限（缓冲液中）">detection limit in buffer</dd></div>
-        <div><dt>≥ 95%</dt><dd data-zh="规定佩戴时段内的有效读数比例">valid readings in defined wear sessions</dd></div>
-        <div><dt>$2</dt><dd data-zh="每用户每周的耗材与配送成本上限">recurring delivery cost cap per user per week</dd></div>
-      </dl>
-      <p class="note" data-zh="以上都是设计目标，尚未经过测试。“有效读数比例”衡量数据是否完整，不代表准确率。">All figures above are design targets and have not been tested. "Valid readings" measures data completeness, not accuracy.</p>
-      <p class="ref"><span data-zh="技术参考：">Technical reference: </span><a href="https://patents.justia.com/patent/20260272335" rel="noopener" target="_blank">US 2026/0272335 A1</a><span data-zh="，《可定制的可穿戴唾液生物传感器，用于实时连续健康监测》，2026 年 9 月 17 日公开。">, "Customized Wearable Saliva Biosensor for Real-Time Continuous Health Monitoring", published 17 Sep 2026.</span></p>
-    </div>
+    <ol class="mechanism">
+      <li><h3 data-zh="酶识别葡萄糖">An enzyme recognizes glucose</h3><p data-zh="唾液把葡萄糖带到栅极表面。固定在那里的葡萄糖氧化酶催化葡萄糖氧化，反应使栅极界面的电势发生变化。">Saliva carries glucose to the gate electrode. Glucose oxidase on its surface catalyzes the oxidation of glucose, changing the electrical potential at the gate.</p></li>
+      <li><h3 data-zh="晶体管把变化转成电流信号">A transistor translates that change into current</h3><p data-zh="这枚芯片采用有机电化学晶体管（OECT）。栅极电势变化时，离子在唾液和有机沟道之间重新分布。沟道的导电性随之改变，源极和漏极之间的电流也就变了。">In an organic electrochemical transistor (OECT), the change in gate potential moves ions between the saliva and the organic channel. This changes how readily current flows between the source and drain.</p></li>
+      <li><h3 data-zh="按时间排列读数">Readings form a trend</h3><p data-zh="读出电路记录电流。用已知葡萄糖浓度的样本校准后，就可以根据电流估计唾液中的葡萄糖浓度。手机把每次估计值按时间连成曲线。">The circuit measures the current. Calibration with samples of known concentration lets us estimate glucose in saliva. The app plots each estimate against time.</p></li>
+    </ol>
   </div>
-</section>
-<section id="validation" class="section" aria-labelledby="validation-title">
-  <p class="eyebrow">04 · <span data-zh="如何验证">How we will validate it</span></p>
-  <h2 id="validation-title" data-zh="唾液读数要和血糖对得上，这是最需要证明的一点。">The hardest thing to prove: saliva readings must track blood glucose.</h2>
-  <ol class="phases">
-    <li>
-      <span class="phase-n">1</span>
-      <h3 data-zh="台架测试">Bench testing</h3>
-      <p data-zh="在缓冲液和人工唾液中测量检测限、灵敏度、响应时间、选择性和信号漂移。">Measure detection limit, sensitivity, response time, selectivity and signal drift in buffer and artificial saliva.</p>
-    </li>
-    <li>
-      <span class="phase-n">2</span>
-      <h3 data-zh="唾液与佩戴测试">Saliva and wear testing</h3>
-      <p data-zh="记录重复性、有效读数比例，以及 pH、进食和唾液流速对读数的影响，并评估佩戴舒适度。">Record repeatability, valid-reading rate, and the effects of pH, food and saliva flow; assess wear comfort.</p>
-    </li>
-    <li>
-      <span class="phase-n">3</span>
-      <h3 data-zh="临床配对研究">Paired clinical study</h3>
-      <p data-zh="经伦理批准后，在同一参与者身上同时采集唾液读数和血糖读数，用配对数据做个体校准。">After ethics approval, collect saliva and blood readings from the same participants and use the paired data for individual calibration.</p>
-    </li>
-  </ol>
-  <div class="metrics">
-    <h3 class="sub" data-zh="我们会用这些指标评判结果">Metrics we will report</h3>
-    <ul class="chips">
-      <li data-zh="检测限 LOD">Limit of detection (LOD)</li>
-      <li data-zh="灵敏度">Sensitivity</li>
-      <li data-zh="响应时间">Response time</li>
-      <li data-zh="选择性">Selectivity</li>
-      <li data-zh="重复性">Repeatability</li>
-      <li data-zh="唾液–血糖相关性">Saliva–blood correlation</li>
-      <li data-zh="平均绝对相对误差 MARD">Mean absolute relative difference (MARD)</li>
-      <li data-zh="Clarke 误差网格">Clarke error grid</li>
-    </ul>
+  <div class="research">
+    <h3 data-zh="这条曲线与血糖有什么关系？">How does this relate to blood glucose?</h3>
+    <p data-zh="传感器接触的是唾液。进食、唾液流速和酸碱度都可能影响读数。我们计划在同一时间段内对照同一个人的唾液与血糖读数，研究两条曲线的变化幅度和时间差。">The sensor measures glucose in saliva. Food, saliva flow and pH can affect the signal. We plan to compare paired saliva and blood readings from the same person to study how closely the two curves track each other and whether one lags behind.</p>
+    <a class="reference" href="https://www.polyu.edu.hk/rio/research-highlight/technology-showcase/drug-research-and-development-diagnostics/noninvasive-glucose-detection-in-saliva-with-organic-transistors/?sc_lang=en" data-zh="香港理工大学 · 用有机晶体管检测唾液葡萄糖 ↗">PolyU · Detecting glucose in saliva with organic transistors ↗</a>
   </div>
 </section>
 
-<section id="advantage" class="section" aria-labelledby="advantage-title">
-  <p class="eyebrow">05 · <span data-zh="差异化">Where we aim to differentiate</span></p>
-  <h2 id="advantage-title" data-zh="可能的优势，以及每一项还需要证明什么。">Possible advantages, and what each one still needs to prove.</h2>
-  <div class="cards five">
-    <article class="card">
-      <h3 data-zh="免扎针，可重复读数">Needle-free, repeated readings</h3>
-      <p data-zh="一次佩戴可以读取多次，不需要每次采样。">One wear session yields many readings without a new sample each time.</p>
-      <p class="prove" data-zh="待证明：佩戴时段内信号稳定、读数有效。">To prove: stable signal and valid readings across a wear session.</p>
-    </article>
-    <article class="card">
-      <h3 data-zh="传感器功能化">Sensor functionalization</h3>
-      <p data-zh="针对唾液中的低浓度葡萄糖优化传感层。">A sensing layer tuned for the low glucose levels found in saliva.</p>
-      <p class="prove" data-zh="待证明：在真实唾液中达到目标检测限和选择性。">To prove: target detection limit and selectivity in real saliva.</p>
-    </article>
-    <article class="card">
-      <h3 data-zh="柔性口内集成">Flexible oral integration</h3>
-      <p data-zh="核心厚度低于 0.5 mm 的柔性传感器，装在口内托盘上。">A sensor core under 0.5 mm thick, mounted on an oral tray.</p>
-      <p class="prove" data-zh="待证明：材料生物相容性和佩戴舒适度。">To prove: material biocompatibility and wear comfort.</p>
-    </article>
-    <article class="card">
-      <h3 data-zh="稳定量产">Consistent manufacturing</h3>
-      <p data-zh="批次之间性能一致，才能把成本控制在目标以内。">Batch-to-batch consistency keeps cost within target.</p>
-      <p class="prove" data-zh="待证明：批次重复性和单位成本。">To prove: batch repeatability and unit cost.</p>
-    </article>
-    <article class="card">
-      <h3 data-zh="配对数据与个体校准">Paired data, tailored calibration</h3>
-      <p data-zh="用每位用户的唾液和血糖配对数据建立个人校准模型。">Each user's paired saliva and blood data builds a personal calibration model.</p>
-      <p class="prove" data-zh="待证明：校准后的准确性（MARD）。">To prove: accuracy after calibration (MARD).</p>
-    </article>
-  </div>
-</section>
-<section id="market" class="section" aria-labelledby="market-title">
-  <p class="eyebrow">06 · <span data-zh="客户与市场进入">Customers and go-to-market</span></p>
-  <h2 id="market-title" data-zh="先从中国大陆的 2 型糖尿病家庭开始。">Starting with type 2 diabetes households in mainland China.</h2>
-  <div class="cards three">
-    <article class="card">
-      <h3 data-zh="目标客户">Customers</h3>
-      <ul class="list">
-        <li data-zh="2 型糖尿病成人">Adults with type 2 diabetes</li>
-        <li data-zh="对采样或佩戴有负担的人">People burdened by sampling or skin wear</li>
-        <li data-zh="中国大陆首发">Mainland China first</li>
-        <li data-zh="家庭付费">Households pay</li>
-      </ul>
-    </article>
-    <article class="card">
-      <h3 data-zh="早期用户">Early adopters</h3>
-      <ul class="list">
-        <li data-zh="计划：5 家医疗机构 + 100 名成人参与试点">Planned pilot: 5 providers + 100 adults</li>
-        <li data-zh="以研究方案和伦理批准为准">Subject to study protocol and ethics approval</li>
-        <li data-zh="早期销售：有强烈监测需求的家庭">Early sales: motivated households</li>
-      </ul>
-    </article>
-    <article class="card">
-      <h3 data-zh="渠道（完成验证并获批后）">Channels (after validation and authorization)</h3>
-      <ul class="list">
-        <li data-zh="医疗机构演示、上手培训和转介">Provider demos, onboarding and referrals</li>
-        <li data-zh="送货上门和传感器售后">Home delivery and sensor support</li>
-        <li data-zh="商业化第一年目标：20 家医疗机构">Commercial year 1 target: 20 providers</li>
-      </ul>
-    </article>
-  </div>
-</section>
-
-<section id="business" class="section" aria-labelledby="business-title">
-  <p class="eyebrow">07 · <span data-zh="商业模式">Business model</span></p>
-  <h2 id="business-title" data-zh="读取器一次性购买，传感器按月订阅。">A one-time reader plus a monthly sensor plan.</h2>
-  <div class="money">
-    <div class="price"><strong>$49</strong><span data-zh="读取器 · 拟定价格">per reader · proposed</span></div>
-    <div class="price"><strong>$19.90</strong><span data-zh="月度套餐 · 拟定价格，含传感器和基础服务">monthly plan · proposed, sensors + basic service</span></div>
-    <div class="price"><strong>$336.8K</strong><span data-zh="首年收入情景">first-year revenue scenario</span></div>
-  </div>
-  <div class="sim" id="sim">
-    <h3 class="sub" data-zh="自己调一调：首年收入情景">Try it: adjust the first-year scenario</h3>
-    <div class="sim-grid">
-      <div class="sim-controls">
-        <div class="sim-row"><label for="sim-homes" data-zh="付费家庭数">Paying households</label><output id="sim-homes-out" for="sim-homes">2,000</output></div>
-        <input type="range" id="sim-homes" min="500" max="5000" step="100" value="2000">
-        <div class="sim-row"><label for="sim-months" data-zh="平均付费月数">Average paid months</label><output id="sim-months-out" for="sim-months">6</output></div>
-        <input type="range" id="sim-months" min="1" max="12" step="1" value="6">
-      </div>
-      <div class="sim-result" aria-live="polite">
-        <span class="sim-label" data-zh="首年收入（情景）">First-year revenue (scenario)</span>
-        <strong id="sim-total">$336.8K</strong>
-        <div class="sim-bar" aria-hidden="true"><i id="sim-bar-readers"></i><i id="sim-bar-plans"></i></div>
-        <ul class="sim-legend">
-          <li><span class="sw readers" aria-hidden="true"></span><span data-zh="读取器">Readers</span><b id="sim-readers">$98.0K</b></li>
-          <li><span class="sw plans" aria-hidden="true"></span><span data-zh="订阅套餐">Monthly plans</span><b id="sim-plans">$238.8K</b></li>
-        </ul>
-      </div>
-    </div>
-    <p class="note" data-zh="读取器 $49、月度套餐 $19.90 均为拟定价格。这只是演示算术关系，不是预测。">Reader $49 and plan $19.90 per month are proposed prices. This shows the arithmetic, not a forecast.</p>
-  </div>
-
-  <div class="split even">
-    <div class="calc">
-      <h3 class="sub" data-zh="首年收入情景怎么算">How the first-year scenario adds up</h3>
-      <table class="math">
-        <tbody>
-          <tr><th scope="row" data-zh="读取器：2,000 户 × $49">Readers: 2,000 homes × $49</th><td>$98.0K</td></tr>
-          <tr><th scope="row" data-zh="订阅：2,000 户 × 平均 6 个付费月 × $19.90">Plans: 2,000 homes × 6 paid months avg × $19.90</th><td>$238.8K</td></tr>
-          <tr class="total"><th scope="row" data-zh="合计">Total</th><td>$336.8K</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="calc">
-      <h3 class="sub" data-zh="规模化后的单位经济（目标）">Unit economics at scale (targets)</h3>
-      <table class="math">
-        <tbody>
-          <tr><th scope="row" data-zh="月度套餐：$19.90 − 耗材成本 $8.67">Monthly plan: $19.90 − $8.67 recurring cost</th><td data-zh="$11.23 · 56%">$11.23 · 56%</td></tr>
-          <tr><th scope="row" data-zh="读取器：$49 − 制造成本 $20">Reader: $49 − $20 manufacturing</th><td data-zh="$29 · 59%">$29 · 59%</td></tr>
-        </tbody>
-      </table>
-      <p class="note" data-zh="$8.67/月 = $2/周 × 52 周 ÷ 12。以上毛利不含临床、注册和获客费用。">$8.67/month = $2/week × 52 weeks ÷ 12. Margins exclude clinical, regulatory and customer acquisition costs.</p>
-    </div>
-  </div>
-</section>
-<section id="roadmap" class="section" aria-labelledby="roadmap-title">
-  <p class="eyebrow">08 · <span data-zh="路线图">Roadmap</span></p>
-  <h2 id="roadmap-title" data-zh="我们现在处于研究阶段。">We are in the research phase.</h2>
-  <ol class="milestones">
-    <li class="now"><span data-zh="研究与方案设计">Research and design</span><small data-zh="当前阶段">Now</small></li>
-    <li><span data-zh="原型与台架测试">Prototype and bench testing</span></li>
-    <li><span data-zh="临床试点：5 家机构、100 名成人">Clinical pilot: 5 providers, 100 adults</span></li>
-    <li><span data-zh="监管审批">Regulatory authorization</span></li>
-    <li><span data-zh="商业化：首年 20 家机构">Launch: 20 providers in year 1</span></li>
-  </ol>
-
-  <h3 class="sub" data-zh="研究计划：2026 年 11 月 16 日 – 2027 年 1 月 10 日（8 周）">Research plan: 16 Nov 2026 – 10 Jan 2027 (8 weeks)</h3>
-  <div class="gantt-wrap">
-    <div class="gantt" data-start="2026-11-16" data-weeks="8">
-      <div class="g-head"></div>
-      <div class="g-week">W1<small>11/16</small></div><div class="g-week">W2<small>11/23</small></div>
-      <div class="g-week">W3<small>11/30</small></div><div class="g-week">W4<small>12/7</small></div>
-      <div class="g-week">W5<small>12/14</small></div><div class="g-week">W6<small>12/21</small></div>
-      <div class="g-week">W7<small>12/28</small></div><div class="g-week">W8<small>1/4</small></div>
-
-      <div class="g-task" data-zh="文献检索与证据整理">Literature review and evidence</div>
-      <div class="g-bar" style="grid-column: 2 / 4"></div>
-      <div class="g-task" data-zh="传感原理与口腔可行性分析">Sensing principles and oral feasibility</div>
-      <div class="g-bar alt" style="grid-column: 2 / 5"></div>
-      <div class="g-task" data-zh="统计分析与验证方案设计">Statistics and validation design</div>
-      <div class="g-bar" style="grid-column: 3 / 6"></div>
-      <div class="g-task" data-zh="原型资料核对与技术讨论">Prototype data review and technical discussion</div>
-      <div class="g-bar alt" style="grid-column: 4 / 7"></div>
-      <div class="g-task" data-zh="用户需求、成本及竞品研究">User needs, cost and competitor research</div>
-      <div class="g-bar" style="grid-column: 3 / 7"></div>
-      <div class="g-task" data-zh="技术风险与可行性评估">Technical risk and feasibility assessment</div>
-      <div class="g-bar alt" style="grid-column: 6 / 8"></div>
-      <div class="g-task" data-zh="项目方案撰写与修改">Proposal writing and revision</div>
-      <div class="g-bar" style="grid-column: 6 / 9"></div>
-      <div class="g-task" data-zh="成果汇报与后续计划">Final presentation and next steps</div>
-      <div class="g-bar alt" style="grid-column: 8 / 10"></div>
-
-      <div class="g-today" hidden><span data-zh="今天">Today</span></div>
-    </div>
-  </div>
-  <p class="source" data-zh="计划时间安排，实际进度可能根据研究情况调整。">Planned schedule; actual progress may change as the research develops.</p>
-</section>
 <section id="team" class="section" aria-labelledby="team-title">
-  <p class="eyebrow">09 · <span data-zh="团队">Team</span></p>
-  <h2 id="team-title" data-zh="五名成都高中生，五个研究方向。">Five high school students in Chengdu, five research areas.</h2>
+  <p class="eyebrow">04 · <span data-zh="团队">Team</span></p>
+  <h2 id="team-title" data-zh="我们是糖序团队。">Meet the Glyvia team.</h2>
+  <p class="intro" data-zh="我们是来自成都三所学校的五名学生。我们从日常检测的麻烦出发，一起研究能否用唾液追踪葡萄糖的变化。">We’re five students from three schools in Chengdu. We started with the everyday frustrations of glucose checks and a question about what saliva could tell us.</p>
   <div class="team">
     <article class="member">
       <span class="avatar" aria-hidden="true" data-zh="贺">HS</span>
       <h3 data-zh="贺思瑗">He Siyuan</h3>
       <p class="meta" data-zh="成都金苹果锦城第一中学 · 11 年级">Chengdu Golden Apple Jincheng No. 1 Secondary School · Grade 11</p>
-      <p class="role" data-zh="生物统计与计算研究">Biostatistics &amp; Computational Research</p>
-      <p data-zh="唾液葡萄糖与血糖的相关性、传感器性能指标、校准方法与验证研究设计。">Saliva–blood glucose correlation, sensor performance metrics, calibration methods and validation study design.</p>
+      <p class="role" data-zh="生物统计与计算研究">Biostatistics &amp; computation</p>
+      <p data-zh="设计配对研究，分析同一人的唾液葡萄糖与血糖如何随时间变化，评估校准方法。">Designs paired studies to compare saliva and blood glucose over time and evaluate calibration methods.</p>
     </article>
     <article class="member">
       <span class="avatar" aria-hidden="true" data-zh="张">ZT</span>
       <h3 data-zh="张涛栎">Zhang Taoli</h3>
       <p class="meta" data-zh="成都金苹果锦城第一中学 · 9 年级">Chengdu Golden Apple Jincheng No. 1 Secondary School · Grade 9</p>
-      <p class="role" data-zh="生物传感与生物化学">Biosensor &amp; Biochemistry</p>
-      <p data-zh="酶法与非酶法葡萄糖传感、电极与柔性基底材料、适合口内佩戴的技术路线。">Enzymatic vs. non-enzymatic sensing, electrode and flexible substrate materials, routes suited to oral wear.</p>
+      <p class="role" data-zh="生物传感与生物化学">Biosensors &amp; biochemistry</p>
+      <p data-zh="比较酶法和非酶法传感，研究适合口内佩戴的电极与柔性基底材料。">Compares enzyme-based and enzyme-free sensors and studies electrode and film materials for oral wear.</p>
     </article>
     <article class="member">
       <span class="avatar" aria-hidden="true" data-zh="李">LY</span>
       <h3 data-zh="李映宸">Li Yingchen</h3>
       <p class="meta" data-zh="成都贝赛思双语学校 · 9 年级">BASIS Bilingual School Chengdu · Grade 9</p>
-      <p class="role" data-zh="生物学可行性">Biological Feasibility</p>
-      <p data-zh="唾液成分，pH、进食和流速对读数的影响，采样方式，以及口腔材料的生物相容性。">Saliva composition, effects of pH, food and flow rate, sampling methods, and biocompatibility of oral materials.</p>
+      <p class="role" data-zh="生物学可行性">Oral biology</p>
+      <p data-zh="研究进食、唾液流速和酸碱度如何影响读数，以及材料在口腔中的生物相容性。">Studies how food, saliva flow and pH affect readings, as well as how sensor materials interact with oral tissue.</p>
     </article>
     <article class="member">
       <span class="avatar" aria-hidden="true" data-zh="何">HX</span>
       <h3 data-zh="何欣宜">He Xinyi</h3>
       <p class="meta" data-zh="成都七中国际部 · 10 年级">Chengdu No.7 High School International Dept. · Grade 10</p>
-      <p class="role" data-zh="现有技术与创新性">Existing Technologies &amp; Innovation</p>
-      <p data-zh="已发表的唾液葡萄糖设备、口腔佩戴式与柔性传感技术、相关专利，以及 Glyvia 的创新点哪些还需证明。">Published saliva glucose devices, oral and flexible sensing, related patents, and which Glyvia claims still need proof.</p>
+      <p class="role" data-zh="现有技术与创新性">Technology review</p>
+      <p data-zh="梳理口内传感器的论文和专利，比较已有设计，找出糖序需要验证的技术问题。">Reviews papers and patents on oral sensors to identify which aspects of Glyvia’s design need testing.</p>
     </article>
     <article class="member">
       <span class="avatar" aria-hidden="true" data-zh="陈">CX</span>
       <h3 data-zh="陈星宇">Chen Xingyu</h3>
       <p class="meta" data-zh="成都七中国际部 · 10 年级">Chengdu No.7 High School International Dept. · Grade 10</p>
-      <p class="role" data-zh="商业与市场研究">Business &amp; Market Research</p>
-      <p data-zh="市场规模与目标用户、竞品价格、付费意愿、商业模式，以及成本目标是否合理。">Market size and target users, competitor pricing, willingness to pay, business model, and whether cost targets hold up.</p>
+      <p class="role" data-zh="用户需求与竞品研究">User needs &amp; alternatives</p>
+      <p data-zh="比较不同检测方式的采样和佩戴体验，梳理用户在日常检测中遇到的困难。">Compares sampling and wear across existing devices to identify what makes daily checks difficult.</p>
     </article>
   </div>
 </section>
 
-<section id="impact" class="section slim" aria-labelledby="impact-title">
-  <p class="eyebrow">10 · <span data-zh="联合国可持续发展目标">UN Sustainable Development Goals</span></p>
-  <h2 id="impact-title" class="sr-only" data-zh="联合国可持续发展目标">UN Sustainable Development Goals</h2>
-  <div class="sdgs">
-    <div><strong>SDG 3</strong><span data-zh="良好健康与福祉：降低日常监测的负担">Good health and well-being: lower the burden of daily monitoring</span></div>
-    <div><strong>SDG 9</strong><span data-zh="产业、创新和基础设施：提高柔性传感器的批次一致性">Industry, innovation and infrastructure: consistent flexible sensor manufacturing</span></div>
-    <div><strong>SDG 17</strong><span data-zh="促进目标实现的伙伴关系：与临床团队共同设计验证方案">Partnerships for the goals: design validation with clinical teams</span></div>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="foot-brand">
     <img src="assets/mark.png" alt="" width="28" height="28">
     <span>Glyvia <span data-zh="糖序">· Check More. Worry Less.</span></span>
   </div>
-  <p data-zh="Glyvia 是康莱德挑战赛（Conrad Challenge）2026–2027 学生研究项目，不是医疗器械，不能用于诊断或治疗决策。标注“目标”或“拟定”的数字均未经验证。图片为概念渲染图。">Glyvia is a student research project for the Conrad Challenge 2026–2027. It is not a medical device and must not be used for diagnosis or treatment decisions. Figures marked "target" or "proposed" are unvalidated. Images are concept renders.</p>
+  <p data-zh="糖序是康莱德挑战赛 2026–2027 学生研究项目。产品与 App 均为概念设计，模拟读数仅供演示，不用于诊断或治疗决策。">Glyvia is a student research project for the 2026–2027 Conrad Challenge. The device and app are concepts. Simulated readings are for demonstration only and cannot guide diagnosis or treatment.</p>
   <p class="copy">© 2026 Glyvia · glyvia.us</p>
 </footer>
-<script src="site.js" defer></script>
-<script>
-const tourFrame = document.querySelector('#explore iframe');
-window.addEventListener('message', e => {
-  if(e.source === tourFrame.contentWindow && e.origin === location.origin && Number.isFinite(e.data?.glyviaHeight))
-    tourFrame.style.height = Math.max(300,Math.min(1300,e.data.glyviaHeight))+'px';
-});
-function tourLanguage(){tourFrame.title=document.documentElement.lang==='en'?'Interactive Glyvia demonstration':'互动演示 · 探索 Glyvia 的工作原理'}
-new MutationObserver(tourLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-tourLanguage();
-</script>
+<script src="site.js?v=story1" defer></script>
 </body>
 </html>

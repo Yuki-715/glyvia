@@ -32,13 +32,13 @@ function setupLanguageSwitcher() {
   const text = [...document.querySelectorAll('[data-zh]')].map((element) => ({
     element, original: element.textContent, translation: element.dataset.zh,
   }));
-  const attributes = ['aria-label', 'alt', 'content'].flatMap((attribute) => {
+  const attributes = ['aria-label', 'alt', 'content', 'title'].flatMap((attribute) => {
     const key = attribute === 'aria-label' ? 'data-zh-label' : `data-zh-${attribute}`;
     return [...document.querySelectorAll(`[${key}]`)].map((element) => ({
       element, attribute, original: element.getAttribute(attribute), translation: element.getAttribute(key),
     }));
   });
-  const sections = [...document.querySelectorAll('main > section')];
+  const sections = [...document.querySelectorAll('main > section, #explore, #app')];
   const header = document.querySelector('.site-header');
   let current = 'en';
 
@@ -55,6 +55,7 @@ function setupLanguageSwitcher() {
     for (const entry of attributes) {
       entry.element.setAttribute(entry.attribute, chinese ? entry.translation : entry.original);
     }
+    showMoment(selectedMoment);
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     }
@@ -67,7 +68,7 @@ function setupLanguageSwitcher() {
 
       // Keep the section the reader is looking at in place when text length changes.
       const readingLine = header.getBoundingClientRect().bottom + 24;
-      const section = sections.find((item) => item.getBoundingClientRect().bottom > readingLine);
+      const section = sections.filter(item => item.getBoundingClientRect().top <= readingLine).pop() || sections[0];
       const previousTop = section?.getBoundingClientRect().top;
       renderLanguage(language);
 
@@ -83,97 +84,60 @@ function setupLanguageSwitcher() {
   window.addEventListener('popstate', () => renderLanguage(languageFromUrl()));
   group.hidden = false;
 }
-function setupNavHighlight() {
-  const links = [...document.querySelectorAll('#site-nav a[href^="#"]')];
-  const targets = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-  if (!('IntersectionObserver' in window) || targets.length === 0) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      for (const link of links) {
-        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
-      }
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  for (const target of targets) observer.observe(target);
+// The three selectable points belong to one illustrative session.
+const moments = [...document.querySelectorAll('.moments button')];
+const samples = [
+  { x: 10, y: 94, value: '112.4' },
+  { x: 117, y: 29, value: '130.5' },
+  { x: 250, y: 66, value: '120.2' },
+];
+let selectedMoment = 2;
+function showMoment(index) {
+  selectedMoment = index;
+  const {x, y, value} = samples[index];
+  const point = document.getElementById('cursor');
+  point.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+  point.querySelector('path').setAttribute('d', 'M0 0V' + (122 - y));
+  document.querySelector('.reading span').textContent = value;
+  document.querySelector('.moment time').textContent = moments[index].querySelector('time').textContent;
+  document.querySelector('.moment span').textContent = moments[index].querySelector('span').textContent;
+  moments.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
 }
+moments.forEach((button,i) => button.addEventListener('click', () => showMoment(i)));
 
-// Marks today's date on the research-plan chart while the plan is running.
-function setupGanttToday() {
-  const gantt = document.querySelector('.gantt[data-start]');
-  const marker = gantt?.querySelector('.g-today');
-  if (!marker) return;
+const frame = document.querySelector('#explore iframe');
+window.addEventListener('message', event => {
+  const height = event.data?.glyviaHeight;
+  if (event.source === frame.contentWindow && event.origin === location.origin && Number.isFinite(height)) {
+    frame.style.height = Math.max(300, Math.min(1500, height)) + 'px';
+  }
+});
 
-  const start = new Date(`${gantt.dataset.start}T00:00:00`);
-  const days = Number(gantt.dataset.weeks) * 7;
-  const elapsed = (Date.now() - start.getTime()) / 86400000;
-  if (Number.isNaN(elapsed) || elapsed < 0 || elapsed > days) return;
-
-  marker.style.setProperty('--p', (elapsed / days).toFixed(4));
-  marker.hidden = false;
+function setupNavHighlight() {
+  const links = [...document.querySelectorAll('#site-nav a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current;
+  function update() {
+    const index = innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ?
+      sections.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .36);
+    if (index === current) return;
+    current = index;
+    links.forEach((link,i) => {
+      link.classList.toggle('active', i === index);
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update);
+  new ResizeObserver(update).observe(document.body);
+  update();
 }
 
 setupMobileMenu();
 setupLanguageSwitcher();
 setupNavHighlight();
-setupGanttToday();
-// First-year revenue scenario: readers ($49) + monthly plans ($19.90 x paid months).
-function setupScenario() {
-  const homes = document.getElementById('sim-homes');
-  const months = document.getElementById('sim-months');
-  if (!homes || !months) return;
 
-  const READER = 49;
-  const PLAN = 19.9;
-  const money = (n) => (n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : `$${(n / 1e3).toFixed(1)}K`);
-  const $ = (id) => document.getElementById(id);
-
-  function update() {
-    const h = Number(homes.value);
-    const m = Number(months.value);
-    const readers = h * READER;
-    const plans = h * m * PLAN;
-    const total = readers + plans;
-
-    $('sim-homes-out').textContent = h.toLocaleString('en-US');
-    $('sim-months-out').textContent = String(m);
-    $('sim-total').textContent = money(total);
-    $('sim-readers').textContent = money(readers);
-    $('sim-plans').textContent = money(plans);
-    $('sim-bar-readers').style.width = `${(readers / total) * 100}%`;
-    $('sim-bar-plans').style.width = `${(plans / total) * 100}%`;
-    for (const slider of [homes, months]) {
-      const p = (slider.value - slider.min) / (slider.max - slider.min);
-      slider.style.setProperty('--fill', `${(p * 100).toFixed(1)}%`);
-    }
-  }
-
-  homes.addEventListener('input', update);
-  months.addEventListener('input', update);
-  update();
-}
-
-// Content eases in as it scrolls into view. Skipped when the reader prefers reduced motion.
-function setupReveal() {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const items = [...document.querySelectorAll('main .section > *, .hero-copy, .hero-figure')];
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('in');
-      observer.unobserve(entry.target);
-    }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-
-  document.documentElement.classList.add('js-reveal');
-  for (const item of items) {
-    item.classList.add('reveal');
-    observer.observe(item);
-  }
-}
-
-setupScenario();
-setupReveal();
+// Keep existing links to the demo and research working.
+const aliases = { '#solution': '#product', '#validation': '#science', '#alternatives': '#problem' };
+if (Object.hasOwn(aliases, location.hash)) location.replace(aliases[location.hash]);
