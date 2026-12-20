@@ -6,7 +6,7 @@ if(host)en=host.lang==='en';else en=!location.search.includes('lang=zh');
 const L=(zh,eng)=>en?eng:zh;
 const steps=[
 [0,4.65,'结构','Design','传感器由哪些部分组成？','Inside the sensor','薄膜上排列着栅极、源极和漏极。点选发光标记，查看每个部件的作用。','Explore the gate, source and drain on the flexible film. Select a glowing marker to inspect a part.','gate channel chip source drain base'],
-[7,9.55,'采样','Sample','唾液接触传感器','Saliva reaches the sensor','传感器放在舌下。唾液在感测面上铺开，将葡萄糖带到栅极。','The sensor sits under the tongue. Saliva spreads over the surface and carries glucose to the gate.','sensor tongue water'],
+[7,9.55,'采样','Sample','唾液接触传感器','Saliva reaches the sensor','这里放大了唾液接触传感器的过程。唾液沿感测面铺开，把葡萄糖带到栅极。','This close-up shows saliva spreading over the sensing surface and carrying glucose to the gate.','sensor tongue water'],
 [14,16.25,'识别','Detect','酶识别葡萄糖','Recognising glucose','葡萄糖扩散到栅极附近，葡萄糖氧化酶催化反应，引起栅极界面的电势变化。','Glucose diffuses to the gate. Glucose oxidase catalyses a reaction that changes the potential at the gate interface.','enzyme glucose gate'],
 [19,22.1,'转换','Convert','化学变化如何变成电流信号？','From chemistry to current','栅极电势的变化使离子在电解质与有机沟道之间重新分布，改变源极与漏极之间的电流。','A change in gate potential redistributes ions between the electrolyte and the organic channel, changing the source–drain current.','channel ions drain'],
 [29.9,35.7,'读数','Readout','记录唾液葡萄糖信号','Recording the signal','读出电路处理电流信号，手机端展示带时间戳的变化趋势。画面中的数值仅作界面示例。','The circuit processes the current signal. The phone shows a time-stamped trend with illustrative values.','chip phone sensor']];
@@ -17,8 +17,8 @@ channel:['有机沟道','Organic channel','源极和漏极之间的 PEDOT:PSS �
 source:['源极','Source','源极是沟道一端的金属接触点，和漏极一起构成测量电流的通路。','This metal contact forms one end of the current path through the channel.'],
 drain:['漏极','Drain','读出电路测量漏极电流的变化，从而追踪沟道导电性的变化。','Changes in drain current tell the circuit how the conductivity of the channel has changed.'],
 chip:['读出电路','Readout circuit','电路采集微小的电流变化，经过滤波和校准后，将信号传给读数端。','The circuit collects small current changes, filters and calibrates the signal, then sends it to the reader.'],
-sensor:['舌下传感器','Sensor','柔性传感器的感测面接触唾液，栅极上的酶与唾液中的葡萄糖发生作用。','Saliva wets the flexible sensor, bringing glucose to the enzyme on its gate.'],
-tongue:['舌下位置','Under the tongue','抬起舌头后可以看到口底。示意图中的芯片放在这里，以便接触唾液。','Lifting the tongue reveals the floor of the mouth, where the illustrated sensor contacts saliva.'],
+sensor:['感测面','Sensor','柔性传感器的感测面接触唾液，栅极上的酶与唾液中的葡萄糖发生作用。','Saliva wets the flexible sensor, bringing glucose to the enzyme on its gate.'],
+tongue:['口内示意','Oral cavity','动画用舌下的唾液展示芯片如何接触样本。检测笔通过笔尖采集唾液。','The animation uses the area under the tongue to illustrate contact with saliva. The pen collects saliva at its tip.'],
 water:['唾液薄膜','Saliva film','唾液把葡萄糖带到感测层，其中的离子也参与栅极与沟道之间的信号传递。','Saliva carries glucose to the sensing layer. Its ions also help couple the gate to the channel.'],
 enzyme:['葡萄糖氧化酶','Glucose oxidase','固定在栅极上的酶催化葡萄糖氧化，使传感器能选择性地响应葡萄糖。','This enzyme on the gate catalyses glucose oxidation, helping the sensor respond selectively to glucose.'],
 glucose:['葡萄糖','Glucose','这是唾液中待检测的分子。它扩散到酶的活性位点，参与氧化反应。','This is the molecule being sensed in saliva. It diffuses to the enzyme’s active site and undergoes oxidation.'],
@@ -88,7 +88,7 @@ function language(){
 document.documentElement.lang=en?'en':'zh-CN';$('#lang').textContent=en?'中文':'EN';
 $('h2').textContent=L('从唾液到信号','From saliva to signal');
 $('#hint').textContent=M?L('点选模型或下方部件，查看说明','Select the model or a part below to learn more.'):L('分步图解 · 点选部件查看说明','Still view · Select a part to learn more.');
-$('#note').textContent=L('概念演示 · 简化展示采样位置，省略口内托盘。手机读数为模拟数据。','Concept animation · Placement is schematic. The tray is omitted and readings are simulated.');
+$('#note').textContent=L('传感原理示意 · 省略笔身，采样位置与手机数据仅作演示。','Sensor illustration · Pen body omitted. Sample location and readings are illustrative.');
 $('nav').replaceChildren();steps.forEach((s,j)=>{
 let b=btn($('nav'),s[2+Number(en)],()=>{pause();seek(s[1])});
 let num=document.createElement('span');num.className='num';num.textContent='0'+(j+1);b.prepend(num)});

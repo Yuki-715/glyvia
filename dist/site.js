@@ -55,7 +55,7 @@ function setupLanguageSwitcher() {
     for (const entry of attributes) {
       entry.element.setAttribute(entry.attribute, chinese ? entry.translation : entry.original);
     }
-    showMoment(selectedMoment);
+
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     }
@@ -76,7 +76,7 @@ function setupLanguageSwitcher() {
       if (language === 'zh-CN') url.searchParams.set('lang', 'zh');
       else url.searchParams.delete('lang');
       window.history.replaceState(window.history.state, '', url);
-      if (section) window.scrollBy(0, section.getBoundingClientRect().top - previousTop);
+      if (section) window.scrollBy({top:section.getBoundingClientRect().top - previousTop,behavior:'instant'});
     });
   }
 
@@ -84,27 +84,54 @@ function setupLanguageSwitcher() {
   window.addEventListener('popstate', () => renderLanguage(languageFromUrl()));
   group.hidden = false;
 }
-// The three selectable points belong to one illustrative session.
-const moments = [...document.querySelectorAll('.moments button')];
-const samples = [
-  { x: 10, y: 94, value: '112.4' },
-  { x: 117, y: 29, value: '130.5' },
-  { x: 250, y: 66, value: '120.2' },
-];
-let selectedMoment = 2;
-function showMoment(index) {
-  selectedMoment = index;
-  const {x, y, value} = samples[index];
-  const point = document.getElementById('cursor');
-  point.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-  point.querySelector('path').setAttribute('d', 'M0 0V' + (122 - y));
-  document.querySelector('.reading span').textContent = value;
-  document.querySelector('.moment time').textContent = moments[index].querySelector('time').textContent;
-  document.querySelector('.moment span').textContent = moments[index].querySelector('span').textContent;
-  moments.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
+// Keep the original product renders intact. Only the viewport changes.
+const app = document.getElementById('app');
+const zoom = document.querySelector('#zoom');
+const viewButtons = [...app.querySelectorAll('[data-view]')];
+const zoomButtons = [...zoom.querySelectorAll('[data-switch]')];
+const notes = [...app.querySelectorAll('.insight p')];
+let activeView = 0;
+function selectView(index) {
+  activeView = index;
+  app.dataset.page = String(index);
+  [viewButtons,zoomButtons].forEach(group => group.forEach((button,i) => {
+    button.setAttribute('aria-pressed', String(i === index));
+  }));
+  notes.forEach((note,i) => { note.hidden = i !== index; });
 }
-moments.forEach((button,i) => button.addEventListener('click', () => showMoment(i)));
-
+function openPreview(index) {
+  selectView(index);
+  zoom.showModal();
+}
+viewButtons.forEach((button,i) => button.addEventListener('click', () => selectView(i)));
+zoomButtons.forEach((button,i) => button.addEventListener('click', () => selectView(i)));
+app.querySelectorAll('[data-screen]').forEach((button,i) => button.addEventListener('click', () => openPreview(i)));
+app.querySelector('.enlarge').addEventListener('click', () => openPreview(activeView));
+zoom.querySelector('.close').addEventListener('click', () => zoom.close());
+zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+zoom.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    selectView(1 - activeView);
+    zoomButtons[activeView].focus();
+  }
+});
+selectView(0);
+const peek = document.querySelector('.peek');
+const detail = document.getElementById('pen-detail');
+function setDetail(open) {
+  peek.setAttribute('aria-expanded', String(open));
+  detail.hidden = !open;
+}
+peek.addEventListener('click', () => setDetail(detail.hidden));
+document.addEventListener('click', event => {
+  if (!detail.hidden && !event.target.closest('.photo')) setDetail(false);
+});
+document.addEventListener('keydown', event => {
+  if (!detail.hidden && event.key === 'Escape') {
+    setDetail(false);
+    peek.focus();
+  }
+});
 const frame = document.querySelector('#explore iframe');
 window.addEventListener('message', event => {
   const height = event.data?.glyviaHeight;
