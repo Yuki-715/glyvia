@@ -344,12 +344,12 @@ h2 {font-size:clamp(36px,3.8vw,62px)}
 }
 
 
-/* Compare sampling and wear in the same two-run scenario. */
+/* Give sampling and wear equal emphasis, with separate evidence for each. */
 .comparison>p:not(.eyebrow) {max-width:89ch}
 .comparison table {width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-top:30px;text-align:left;font-size:16px;line-height:1.58}
 .comparison th,.comparison td {padding:19px clamp(12px,1.5vw,23px);vertical-align:middle}
 .comparison thead th {font-size:14px;line-height:1.3;color:#365e56;padding-block:0 13px}
-.comparison th:first-child {width:22%}
+.comparison th:first-child {width:20%}
 .comparison tbody tr>* {background:var(--paper)}
 .comparison tbody th>div {display:flex;align-items:center;gap:12px;line-height:1.32}
 .comparison th svg {width:30px;height:30px;color:var(--green);stroke-width:1.65}
@@ -364,11 +364,17 @@ h2 {font-size:clamp(36px,3.8vw,62px)}
 .comparison tbody tr:last-child svg {color:#b6ecdb}
 .comparison tbody tr:last-child th {border-bottom-left-radius:18px}
 .comparison tbody tr:last-child td:last-child {border-bottom-right-radius:18px}
-.comparison tbody td:nth-child(3) {font-weight:600;color:var(--ink)}
-.wear-note {display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:34px 0 24px}
-.wear-note h4 {font-size:20px;letter-spacing:-.02em;line-height:1.3;margin:0 0 10px}
-.wear-note p {color:var(--body);font-size:16px;line-height:1.65}
-.comparison .scope-note {font-size:14px;border-top:1px solid #c7ddd5;padding-top:16px}
+.comparison tbody td strong {display:block;font-weight:650;font-size:17px;line-height:1.35;color:var(--ink);margin-bottom:4px}
+.comparison tbody td strong+span {font-size:15px}
+.comparison tbody tr:last-child td strong {color:white}
+.comparison tbody tr:last-child td strong+span {color:#d1eee6}
+.comparison tbody td>div {overflow-wrap:break-word}
+.comparison tbody td:has(strong) {vertical-align:top}
+.comparison tbody td {line-height:1.5}
+.design-evidence {display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:34px 0 24px}
+.design-evidence h4 {font-size:20px;letter-spacing:-.02em;line-height:1.3;margin:0 0 10px}
+.design-evidence p {color:var(--body);font-size:16px;line-height:1.65}
+.comparison .scope-note:not(.eyebrow) {max-width:none;font-size:14px;border-top:1px solid #c7ddd5;padding-top:16px}
 @media(max-width:1050px){
  .comparison table {font-size:15px}
  .comparison tbody th>div {flex-direction:column;align-items:flex-start;gap:8px}
@@ -388,11 +394,12 @@ h2 {font-size:clamp(36px,3.8vw,62px)}
  .comparison tbody tr:last-child td b {color:#b6ecdb}
  .comparison tbody tr+tr:not(:last-child)>* {border:0}
  .comparison tbody tr td,.comparison tbody tr+tr:not(:last-child) td {border-top:1px solid #c9ddd870}
- .wear-note {grid-template-columns:1fr;gap:24px;margin:26px 0}
+ .design-evidence {grid-template-columns:1fr;gap:24px;margin:26px 0}
 }
 @media(max-width:560px){
  .comparison tbody tr {padding:16px}
- .comparison tbody td {font-size:14px}
+ .comparison tbody td,.comparison tbody td strong+span {font-size:14px}
+ .comparison tbody td strong {font-size:15px}
  .bar .brand {font-size:26px}
  .bar .brand span:not(:empty) {font-size:14px;margin-left:5px;margin-top:4px}
  .bar {gap:6px}
