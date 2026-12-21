@@ -90,7 +90,7 @@ h3,summary {font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.
 .screen img,.zoom-screen img {width:200%;height:auto;max-width:none}
 .day {left:1%;z-index:2;transform:rotate(-5deg)}
 .week {right:3%;transform:translateY(4%) scale(.87) rotate(8deg);filter:saturate(.8)}
-.week img,.app[data-page="1"] .zoom-screen img {transform:translateX(-50%)}
+.week img,.app[data-page="1"] + dialog .zoom-screen img {transform:translateX(-50%)}
 .app[data-page="1"] .day {transform:translateY(4%) scale(.87) rotate(-8deg);z-index:1;filter:saturate(.8)}
 .app[data-page="1"] .week {transform:rotate(5deg);z-index:2;filter:none}
 .app-copy {padding-left:8%}
@@ -100,7 +100,7 @@ h3,summary {font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.
 .app i {box-shadow:0 0 0 5px #16736919}
 .switch,.zoom-bar {display:inline-flex;gap:5px;padding:4px;border:1px solid #9fc7bd;border-radius:40px}
 .switch button,.zoom-bar button {font-size:15px;padding:9px 22px;border-radius:44px;line-height:1.4;font-weight:600}
-.app button[aria-pressed=true] {background:var(--pine);color:white}
+.app button[aria-pressed=true],.zoom-bar button[aria-pressed=true] {background:var(--pine);color:white}
 .insight {margin:20px 0 10px;color:#2f554f;min-height:5.1em}
 .insight p {animation:enter .3s ease-out}
 .enlarge {color:var(--pine);font-size:15px;gap:8px;padding:8px 0;font-weight:600}
