@@ -38,7 +38,7 @@ function setupLanguageSwitcher() {
       element, attribute, original: element.getAttribute(attribute), translation: element.getAttribute(key),
     }));
   });
-  const sections = [...document.querySelectorAll('main > section, #explore, #app')];
+  const sections = [...document.querySelectorAll('main > section, #explore, #app, #alternatives, #validation, .plan, .questions')];
   const header = document.querySelector('.site-header');
   let current = 'en';
 
@@ -166,5 +166,26 @@ setupLanguageSwitcher();
 setupNavHighlight();
 
 // Keep existing links to the demo and research working.
-const aliases = { '#solution': '#product', '#validation': '#science', '#alternatives': '#problem' };
+const aliases = { '#solution': '#product' };
 if (Object.hasOwn(aliases, location.hash)) location.replace(aliases[location.hash]);
+
+// A sampling schedule, deliberately without simulated glucose concentrations.
+function setupComparison() {
+  const area = document.querySelector('.comparison');
+  const buttons = [...area.querySelectorAll('[data-time]')];
+  function refresh() {
+    const chosen = buttons.filter(b => b.getAttribute('aria-pressed') === 'true');
+    const times = [0, ...chosen.map(b => Number(b.dataset.time)), 120];
+    area.querySelectorAll('[data-count]').forEach(n => n.textContent = times.length);
+    area.querySelectorAll('[data-point]').forEach(n => {
+      n.classList.toggle('on', times.includes(Number(n.dataset.point)));
+    });
+    area.querySelector('#gap').textContent = Math.max(...times.slice(1).map((end,i) => end - times[i]));
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    refresh();
+  }));
+  refresh();
+}
+setupComparison();

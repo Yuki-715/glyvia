@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>if(new URLSearchParams(location.search).get("lang")==="zh")document.documentElement.lang="zh-CN";</script>
   <title data-zh="Glyvia 糖序｜无针唾液葡萄糖检测笔">Glyvia | The needle-free saliva glucose pen</title>
-  <meta name="description" content="Meet Glyvia, a saliva glucose pen in development. Explore the pen, see a day in the app and discover the sensor inside." data-zh-content="认识糖序，一款研发中的唾液葡萄糖检测笔。了解无针采样，试看手机里的饮食、运动与葡萄糖记录。">
+  <meta name="description" content="A student project exploring saliva glucose sensing. Compare sampling methods, inspect the sensor and read the evidence behind our design." data-zh-content="糖序是一项唾液葡萄糖传感研究。比较三种采样方式，查看检测笔的设计、传感原理与验证计划。">
   <meta name="theme-color" content="#fffefb">
-  <meta property="og:title" content="Glyvia | Check More. Worry Less.">
-  <meta property="og:description" content="A new way to check glucose in saliva, without a finger prick. Discover the Glyvia pen and app concept.">
+  <meta property="og:title" content="Glyvia | A study of glucose in saliva">
+  <meta property="og:description" content="How a student team is designing a saliva glucose sensor and studying its relationship to blood glucose.">
   <meta property="og:image" content="https://glyvia.us/assets/glyvia-pen.webp">
   <meta property="og:url" content="https://glyvia.us/">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=pen2">
+  <link rel="stylesheet" href="style.css?v=study1">
 </head>
 <body>
 <a class="skip" href="#main" data-zh="跳到主要内容">Skip to content</a>
@@ -21,8 +21,8 @@
   <div class="bar">
     <a class="brand" href="#top" aria-label="Glyvia home" data-zh-label="糖序首页">glyvia<span data-zh="糖序"></span></a>
     <nav id="site-nav" class="nav" aria-label="Sections" data-zh-label="导航">
-      <a href="#problem" data-zh="为什么选糖序">Why Glyvia</a>
-      <a href="#product" data-zh="产品体验">Product</a>
+      <a href="#problem" data-zh="问题">Problem</a>
+      <a href="#product" data-zh="产品设计">Product</a>
       <a href="#science" data-zh="科学原理">Science</a>
       <a href="#team" data-zh="团队">Team</a>
     </nav>
@@ -31,7 +31,7 @@
     <button type="button" data-language="en" aria-pressed="true">EN</button>
     <button type="button" data-language="zh-CN" aria-pressed="false">中文</button>
   </div>
-    <a href="#app" class="cta compact"><span data-zh="体验 App">Explore the app</span><span aria-hidden="true">↗</span></a>
+    <a href="#validation" class="cta compact"><span data-zh="验证计划">Validation plan</span><span aria-hidden="true">↗</span></a>
   <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu" data-zh-label="菜单" hidden>
     <span></span><span></span>
   </button>
@@ -41,17 +41,17 @@
 <main id="main">
 <section id="top" class="hero" aria-labelledby="hero-title">
   <div class="hero-content">
-    <p class="label"><i></i><span data-zh="糖序 · 唾液葡萄糖检测笔">Glyvia saliva glucose pen</span></p>
-    <h1 id="hero-title"><span data-zh="测葡萄糖，">Glucose checks.</span><em data-zh="不用扎手指。">No finger pricks.</em></h1>
-    <p class="lead" data-zh="想知道一顿早餐、一次跑步前后有什么变化？糖序用笔尖采集唾液，让你在手机上把葡萄糖读数和当天的饮食、运动放在一起看。">Curious what changes after breakfast or a run? Glyvia uses a little saliva to check glucose. See each reading alongside your meals and movement in the app.</p>
+    <p class="label"><i></i><span data-zh="糖序研究项目 · 唾液葡萄糖检测笔">Glyvia research · Saliva glucose pen</span></p>
+    <h1 id="hero-title"><span data-zh="唾液里的糖，">Can saliva track</span> <em data-zh="能反映血糖吗？">glucose changes?</em></h1>
+    <p class="lead" data-zh="为了减少反复扎手指的负担，我们设计了一支用唾液取样的检测笔。我们想先弄清怎样测准唾液中的葡萄糖，再研究同一个人吃饭前后，唾液和血液中的葡萄糖是否同步变化。">We designed a pen to sample saliva without a finger prick. Our first question is how precisely it can measure glucose in saliva. Our second is whether that signal follows changes in blood glucose after a meal.</p>
     <div class="actions">
-      <a href="#product" class="cta"><span data-zh="认识糖序">Meet the pen</span><span aria-hidden="true">↓</span></a>
-      <a href="#explore" class="watch"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 8.5 18 13 11 17.5Z" fill="currentColor"/></svg><span data-zh="观看原理动画">Watch the demo</span></a>
+      <a href="#problem" class="cta"><span data-zh="比较采样方式">Compare methods</span><span aria-hidden="true">↓</span></a>
+      <a href="#explore" class="watch"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 8.5 18 13 11 17.5Z" fill="currentColor"/></svg><span data-zh="观看原理动画">Sensor animation</span></a>
     </div>
   </div>
   <div class="photo">
     <img src="assets/glyvia-pen.webp" width="1536" height="1024" fetchpriority="high" alt="The mint tip of the Glyvia pen collecting saliva at the lips" data-zh-alt="将糖序检测笔的薄荷绿色采样端轻触嘴唇，采集唾液">
-    <button class="peek" aria-controls="pen-detail" aria-expanded="false" type="button"><span class="plus" aria-hidden="true">+</span><span data-zh="看懂这支笔">A closer look</span></button>
+    <button class="peek" aria-controls="pen-detail" aria-expanded="false" type="button"><span class="plus" aria-hidden="true">+</span><span data-zh="采样笔结构">A closer look</span></button>
     <div id="pen-detail" hidden>
       <strong data-zh="从笔尖到手机">From tip to phone</strong>
       <p data-zh="浅绿色笔尖负责取样，内部传感器将葡萄糖引起的化学变化转为电信号。按设计，读数会通过蓝牙传到手机。">The mint tip collects saliva. Inside, the sensor converts a chemical reaction into an electrical signal. The pen is designed to send readings to your phone via Bluetooth.</p>
@@ -59,32 +59,33 @@
     <small data-zh="研发中 · 产品概念图">In development · Concept image</small>
   </div>
 </section>
-<ul class="benefits wrap">
-  <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C12 9 6 15 6 20a10 10 0 0 0 20 0c0-5-6-11-10-17Z"/><path d="M11 20q0 4 4 5"/></svg><span data-zh="唾液采样，免采血">Saliva instead of blood</span></li>
-  <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="3" width="10" height="23" rx="4" transform="rotate(44 16 14)"/><path d="m9 15 7 7M8 21l-5 6 2 2 6-5M19 12l3-3"/></svg><span data-zh="按需测量，免贴片">No patch to wear</span></li>
-  <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="2" width="20" height="28" rx="5"/><path d="M10 17h3l3-6 3 9 2-4h2M14 26h4"/></svg><span data-zh="手机同步，随时回看">Readings on your phone</span></li>
-</ul>
 <section id="problem" class="section wrap" aria-labelledby="problem-title">
   <div class="why">
-    <div>
-      <p class="eyebrow">01 / <span data-zh="为什么选糖序">Why Glyvia</span></p>
-      <h2 id="problem-title"><span data-zh="同样的早餐，">Same breakfast.</span> <em data-zh="今天多走了十分钟。">One extra walk.</em></h2>
-      <p class="intro" data-zh="昨天吃完早餐就坐下了，今天绕街区走了十分钟。运动手表知道你多走了多少步。想看看两天的葡萄糖读数有什么不同呢？">Yesterday you went straight to your desk. Today you took a ten-minute walk. Your watch can tell you how many steps you took. What if you could look back at your glucose readings, too?</p>
+    <div><p class="eyebrow" data-zh="01 / 问题的起点">01 / The problem</p>
+    <h2 id="problem-title"><span data-zh="同一份早餐，">Same breakfast.</span> <em data-zh="每天的反应都一样吗？">Same response?</em></h2>
+    <p class="intro" data-zh="假设你习惯早上跑步。周二吃完燕麦就出门，周四吃了同样一碗，隔了一小时才跑。碗里的碳水化合物没变，手表也记下了配速。可这两次训练前后，身体里的葡萄糖发生了什么变化？">Imagine two mornings with the same bowl of oats. On Tuesday you run right after eating. On Thursday you wait an hour. The label tells you how much carbohydrate you ate. Your watch records your pace. What happened to your glucose in the meantime?</p><p class="intro" data-zh="要判断进餐时间是否值得调整，我们还得知道，照着原来的安排再过一天，读数本身会有多大波动。">To interpret any difference, we first need to know how much readings vary even when the routine stays the same.</p>
     </div>
-    <div class="choices">
-      <article><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="4" width="26" height="34" rx="7"/><rect x="16" y="10" width="16" height="11" rx="2"/><path d="M21 38v6h6v-6"/><circle cx="24" cy="29" r="3"/></svg>
-        <div><h3 data-zh="指尖血糖仪">Fingerstick meter</h3><p data-zh="想在散步后再测一次，就得再取一张试纸，重新扎手指采血。">Another check after your walk means another strip and another prick for a fresh drop of blood.</p></div></article>
-      <article><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="17" rx="16" ry="9"/><ellipse cx="24" cy="17" rx="5" ry="3"/><path d="M8 17v7a16 9 0 0 0 32 0v-7M4 34h40M24 34v8"/></svg>
-        <div><h3 data-zh="连续葡萄糖监测仪（CGM）">Continuous glucose monitor</h3><p data-zh="想自动追踪一整天的变化，常见的 CGM 需要在皮下放置传感丝，并把贴片留在身上。">For an ongoing view, most CGMs use a filament under the skin and an adhesive patch you keep on.</p></div></article>
-      <a class="reference" href="https://www.nist.gov/how-do-you-measure-it/how-do-glucose-monitors-measure-sugar-levels-blood" data-zh="NIST · 两种检测方式如何工作 ↗">NIST · How these monitors work ↗</a>
+    <div class="findings">
+     <article><h3 data-zh="不同的人吃同一餐">Across people</h3><p data-zh="英国 PREDICT 1 研究招募了 1,002 名成年人。吃相同的餐食后，不同参与者的餐后血糖反应差异很大。仅看营养标签，很难预测某一个人的反应。">The UK PREDICT 1 study recruited 1,002 adults. Their glucose responses varied widely after identical meals. The food label alone tells only part of an individual’s story.</p><a class="reference" href="https://www.nature.com/articles/s41591-020-0934-0" target="_blank" rel="noopener noreferrer" data-zh="Berry 等，Nature Medicine，2020 ↗">Berry et al. · Nature Medicine, 2020 ↗</a></article>
+     <article><h3 data-zh="同一个人再吃一次">Within one person</h3><p data-zh="另一项研究分析了 30 名未患糖尿病的成年人在住院研究期间的 1,189 次餐后反应。同样的餐食相隔约一周再次提供，同一个人的连续监测结果也会明显波动。">In two inpatient studies, researchers analyzed 1,189 meal responses from 30 adults without diabetes. When meals were offered again about a week later, even the same person’s glucose response could vary considerably.</p><a class="reference" href="https://pubmed.ncbi.nlm.nih.gov/39755436/" target="_blank" rel="noopener noreferrer" data-zh="Hengist 等，AJCN，2025 ↗">Hengist et al. · AJCN, 2025 ↗</a></article>
     </div>
   </div>
+  <div class="comparison" id="alternatives">
+    <p class="eyebrow" data-zh="交互对照 · 早餐前后两小时">Interactive comparison · Two hours around breakfast</p><h3 data-zh="多记一个时间点，需要做什么？">What does one more reading take?</h3><p data-zh="保留早餐前和两小时后这两个时间点，试着在中间增加或取消采样。下图只比较取样次数和时间间隔，时间点仅用于演示。">Start with a reading before breakfast and one two hours later. Toggle the points in between to compare sampling effort. The timeline illustrates timing only, with no glucose values or recommended schedule.</p>
+    <div class="intervals" role="group" aria-label="Optional sample times" data-zh-label="选择额外采样时间"><button type="button" data-time="30" aria-pressed="false">+30 <span data-zh="分钟">min</span></button><button type="button" data-time="60" aria-pressed="true">+60 <span data-zh="分钟">min</span></button><button type="button" data-time="90" aria-pressed="false">+90 <span data-zh="分钟">min</span></button></div>
+    <div class="tracks">
+      <div class="scale" aria-hidden="true"><div></div><div><span data-zh="餐前">Before</span><span>+30</span><span>+60</span><span>+90</span><span>+120</span></div></div><article class="track blood"><div><strong><span data-zh="指尖血糖仪">Fingerstick meter</span></strong><small><b data-count>3</b> <span data-zh="次指尖采血">finger pricks</span></small></div><div class="rail" aria-hidden="true"><i data-point="0" class="on"></i><i data-point="30"></i><i data-point="60" class="on"></i><i data-point="90"></i><i data-point="120" class="on"></i></div><p data-zh="每次刺破指尖，取一滴毛细血管血，配合新试纸测得当时的血糖。两次测量之间的变化留在了空白处。">Each check needs a fresh strip and a drop of capillary blood. It gives a blood glucose value at that moment. What happened between checks remains unknown.</p></article><article class="track cgm"><div><strong><span data-zh="连续葡萄糖监测仪">Continuous monitor</span></strong><small><span data-zh="持续佩戴">Ongoing wear</span></small></div><div class="rail" aria-hidden="true"></div><p data-zh="常见的 CGM 通过皮下传感丝反复测量组织液中的葡萄糖。即使没有主动查看，设备也会记录这段时间的变化。">A typical CGM uses a sensor filament under the skin to measure glucose in interstitial fluid at frequent intervals. It records changes even when you aren’t looking.</p></article><article class="track saliva"><div><strong><span data-zh="糖序 · 设计方案">Glyvia concept</span></strong><small><b data-count>3</b> <span data-zh="次唾液采样">saliva samples</span></small></div><div class="rail" aria-hidden="true"><i data-point="0" class="on"></i><i data-point="30"></i><i data-point="60" class="on"></i><i data-point="90"></i><i data-point="120" class="on"></i></div><p data-zh="每个时间点用笔尖采集一次唾液，不需要持续佩戴。记录依然是离散的点，测量对象也换成了唾液里的葡萄糖。">Each selected time requires a fresh saliva sample at the tip. The pen comes away between checks. The result would be a series of separate saliva glucose readings.</p></article></div><div class="readback" role="status"><strong><span data-zh="最长采样间隔">Longest gap between spot checks</span> <b id="gap">60</b> <span data-zh="分钟">min</span></strong><p data-zh="即使前后两个数值一样，中间也可能出现过一次上升和回落。糖序选择了按需采样，因此 App 应当保留这些空白。">Even matching readings could hide a rise and fall between them. For a spot-sampling device like Glyvia, the app should leave those gaps visible.</p></div>
+  </div><a class="reference" href="https://www.nist.gov/how-do-you-measure-it/how-do-glucose-monitors-measure-sugar-levels-blood" target="_blank" rel="noopener noreferrer" data-zh="美国国家标准与技术研究院（NIST）· 血糖仪与 CGM 的工作原理 ↗">NIST · How fingerstick meters and CGMs work ↗</a>
 </section>
 <section id="product" class="section" aria-labelledby="product-title">
   <div class="wrap">
-    <p class="eyebrow">02 / <span data-zh="产品体验">Product</span></p>
-    <h2 id="product-title"><span data-zh="想测的时候，">Pick up the pen.</span> <em data-zh="拿起这支笔。">Put it away after.</em></h2>
-    <p class="intro" data-zh="糖序的设计从一个小动作开始。让笔尖接触唾液，传感器读取葡萄糖信号。测完就能收起笔，读数和时间一起留在手机里。">Touch the tip to saliva and the sensor reads the glucose signal. The pen is designed to send a timestamped reading to the app. Then it goes back in your bag.</p>
+    <p class="eyebrow" data-zh="02 / 产品设计">02 / Product design</p>
+    <h2 id="product-title" data-zh="为什么做成一支笔？">Why a pen?</h2>
+    <p class="intro" data-zh="我们最初想减少反复采血的不适。改用唾液后，随之而来的问题是，怎样让每次采到的样本都能比较？我们把取样、信号读取和回看记录分给了三个部分。">We started with the discomfort of repeated finger pricks. Choosing saliva raised a new challenge. How do we make one sample comparable to the next? We split the work between the tip, the reader and the phone.</p>
+    <ol class="assembly"><li><span>01</span><h3 data-zh="采样端">Sampling tip</h3><p data-zh="将笔尖短暂放入口中，让唾液润湿感测面。如果只有一部分电极接触到液体，即使浓度相同，读数也可能不同。我们计划先检查润湿是否充分。">The tip briefly sits in the mouth so saliva can wet the sensor. Partial contact could change the signal even at the same concentration. We plan to check coverage before accepting a sample.</p></li><li><span>02</span><h3 data-zh="笔身读出电路">Reader</h3><p data-zh="传感器输出的是电流。笔身内的电路需要区分刚接触样本时的瞬时波动与后续稳定信号，再依据校准曲线估算唾液葡萄糖浓度。">The sensor produces a current. The reader must distinguish the initial fluctuation on contact from a stable signal, then use a calibration curve to estimate glucose concentration in saliva.</p></li><li><span>03</span><h3 data-zh="手机端">Phone</h3><p data-zh="按设计，笔身通过蓝牙发送读数和采样时间。App 将唾液读数与手动录入的血糖分别保存，再按时间对齐早餐、跑步和采样记录。">The proposed Bluetooth link sends the reading and sample time together. The app keeps saliva readings separate from manually entered blood glucose and aligns both with meals and activity.</p></li></ol></div>
+  <div class="wrap tour" id="explore">
+    <div class="tour-head"><h3 data-zh="放大笔尖，查看信号如何产生">Inside the sensing tip</h3><span data-zh="交互式 3D 动画 · 40 秒">Interactive 3D · 40 sec</span></div>
+<p class="guide" data-zh="选择下方的“采样”或“转换”，对比唾液刚接触薄膜和电流发生变化的两个时刻。点选发光标记可以查看对应部件。">Select Sample and Convert to compare the moment saliva reaches the film with the moment the current changes. Select a glowing marker to inspect a component.</p>    <iframe loading="lazy" src="explore/index.html?v=pen2" title="Interactive Glyvia demonstration" data-zh-title="糖序交互式原理动画"></iframe>
   </div>
   <div id="app" class="app">
     <div class="phones">
@@ -92,32 +93,28 @@
       <button type="button" class="screen week" data-screen="1" aria-label="Enlarge the week view" data-zh-label="放大查看周趋势"><img src="assets/glyvia-app.webp" width="1254" height="1254" loading="lazy" alt="Weekly range, daily averages and manual blood glucose entries" data-zh-alt="糖序周趋势页，展示每天的范围、平均值和手动血糖记录"></button>
     </div>
     <div class="app-copy">
-      <p class="label"><i></i><span data-zh="糖序 App 体验">The Glyvia app</span></p>
-      <h3><span data-zh="一顿饭，一次散步，">Your meals, your walks,</span> <em data-zh="和你的每次记录。">your patterns.</em></h3>
+      <p class="label"><i></i><span data-zh="糖序 App · 界面设计">The Glyvia app</span></p>
+      <h3><span data-zh="从一条记录，">From one entry</span> <em data-zh="到一周的对照。">to a week of data</em></h3>
       <div class="switch" role="group" aria-label="App preview" data-zh-label="预览界面">
         <button type="button" data-view="0" aria-pressed="true" data-zh="看今天">My day</button>
         <button type="button" data-view="1" aria-pressed="false" data-zh="看一周">My week</button>
       </div>
       <div class="insight" aria-live="polite">
-        <p data-zh="下午 1:20，午餐后两小时。点开当天记录，就能把这次读数和你吃了几餐、走了多少步、喝了多少水放在一起看。">It’s 1:20 pm, two hours after lunch. See the reading you logged alongside your meals, steps and water for the day.</p>
-        <p hidden data-zh="这一周，哪天记录的数值变化最大？浅粉色条显示当天的最低值到最高值，深色圆点标出平均值。你可以回到当天的记录，看那天有哪些不同。">Which day had the widest spread? The pink bars show each day’s low and high. The dots show daily averages. Look back at the entries to see what was different that day.</p>
+<p data-zh="图中的 6.2 mmol/L 记录在 13:20，标签是“午餐后 2 小时”。回看另一天的午餐时，先找同样的餐后间隔。即使钟表时间相同，两次记录距离进餐的时间也可能不同。">The 6.2 mmol/L entry at 13:20 is tagged “two hours after lunch.” To compare it with another lunch, look for the same time since eating. The same clock time could mean a different point after a meal.</p><p hidden data-zh="浅色条表示当天已记录的最低值到最高值，深色点为均值。如果周三多记了几次餐后数值，周四只记了空腹数值，直接比较两天的均值就容易误读。">Each bar spans the recorded low and high. The dot marks the mean. A Wednesday with several after-meal entries and a Thursday with only a fasting entry would make a misleading comparison.</p>
       </div>
       <button type="button" class="enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span data-zh="放大看界面">View full screen</span></button>
-      <small data-zh="App 概念图。图中血糖为手动录入的示例数据，检测笔测量的是唾液葡萄糖。">App concept shown in Chinese. Blood glucose entries are manually logged examples. The pen senses glucose in saliva.</small>
+      <small data-zh="App 概念图。图中血糖为手动录入的示例数据，检测笔的设计目标是测量唾液葡萄糖。">App concept shown in Chinese. Blood glucose entries are manually logged examples. The pen is designed to sense glucose in saliva.</small>
     </div>
   </div>
   <dialog id="zoom" aria-label="Glyvia app preview" data-zh-label="糖序界面预览">
     <div class="zoom-bar"><button data-switch="0" aria-pressed="true" data-zh="首页">Day</button><button data-switch="1" aria-pressed="false" data-zh="周趋势">Week</button><button class="close" aria-label="Close" data-zh-label="关闭">×</button></div>
     <div class="zoom-screen"><img src="assets/glyvia-app.webp" alt="Glyvia app mockup" data-zh-alt="糖序 App 设计图" loading="lazy" width="1254" height="1254"></div>
   </dialog>
-  <div class="wrap tour" id="explore">
-    <div class="tour-head"><h3 data-zh="跟着一滴唾液，走进传感器。">Follow a drop of saliva inside the sensor.</h3><span data-zh="交互式 3D 动画 · 40 秒">Interactive 3D · 40 sec</span></div>
-    <iframe loading="lazy" src="explore/index.html?v=pen2" title="Interactive Glyvia demonstration" data-zh-title="糖序交互式原理动画"></iframe>
-  </div>
 </section>
 <section id="science" class="section wrap" aria-labelledby="science-title">
   <p class="eyebrow">03 / <span data-zh="科学原理">Science</span></p>
-  <h2 id="science-title" data-zh="怎么从唾液里测出葡萄糖？">What can a drop of saliva tell you?</h2>
+  <h2 id="science-title" data-zh="葡萄糖怎样改变电流？">How does glucose change a current?</h2>
+<p class="intro" data-zh="我们的方案采用有机电化学晶体管（OECT）。它有一条让电流通过的沟道，沟道两端叫源极和漏极。第三个电极叫栅极，它能调节沟道的导电性。把识别葡萄糖的反应安排在栅极，就能从另一条电路上读出变化。">Our design uses an organic electrochemical transistor (OECT). Current flows along a channel between two electrodes called the source and drain. A third electrode, the gate, controls how easily current passes. This lets us sense a chemical reaction at the gate by measuring current in the channel.</p>
   <div class="science-grid">
     <figure class="figure-card">
       <img src="assets/sensor-layers.jpg" width="1160" height="870" loading="lazy" alt="Exploded view of the protective layer, gold electrodes and flexible base" data-zh-alt="分层示意图，依次为保护层、金色电极与柔性基底">
@@ -125,20 +122,25 @@
     </figure>
     <ol class="mechanism">
       <li><h3 data-zh="酶识别葡萄糖">An enzyme recognizes glucose</h3><p data-zh="唾液把葡萄糖带到栅极表面。固定在那里的葡萄糖氧化酶催化葡萄糖氧化，反应使栅极界面的电势发生变化。">Saliva carries glucose to the gate electrode. Glucose oxidase on its surface catalyzes the oxidation of glucose, changing the electrical potential at the gate.</p></li>
-      <li><h3 data-zh="晶体管把变化转成电流信号">A transistor translates that change into current</h3><p data-zh="这枚芯片采用有机电化学晶体管（OECT）。栅极电势变化时，离子在唾液和有机沟道之间重新分布。沟道的导电性随之改变，源极和漏极之间的电流也就变了。">In an organic electrochemical transistor (OECT), the change in gate potential moves ions between the saliva and the organic channel. This changes how readily current flows between the source and drain.</p></li>
-      <li><h3 data-zh="把电流换算成读数">A signal becomes a reading</h3><p data-zh="读出电路记录电流。用已知葡萄糖浓度的样本校准后，就可以根据电流估计唾液中的葡萄糖浓度。手机按时间保存每次读数。">The circuit measures the current. Calibration with samples of known concentration lets us estimate glucose in saliva. The app saves each reading with a timestamp.</p></li>
+      <li><h3 data-zh="晶体管把变化转成电流信号">A transistor translates that change into current</h3><p data-zh="栅极电势改变后，离子在唾液和导电聚合物薄膜（PEDOT:PSS）之间重新分布。沟道的导电性随之改变，源极和漏极之间的电流也就变了。">The shift in gate potential redistributes ions between saliva and the conducting polymer film (PEDOT:PSS). This changes how readily current flows between the source and drain.</p></li>
+      <li><h3 data-zh="把电流换算成读数">A signal becomes a reading</h3><p data-zh="读出电路记录电流。用已知葡萄糖浓度的样本校准后，就可以根据电流估计唾液中的葡萄糖浓度。校准时还需要留出一组浓度已知的样本，单独检验估算误差。">The circuit measures the current. Calibration with samples of known concentration lets us estimate glucose in saliva. We would reserve separate samples with known concentrations to measure the error of that estimate.</p></li>
     </ol>
   </div>
-  <details class="research" open>
-    <summary data-zh="唾液葡萄糖和血糖之间有什么关系？">How does saliva glucose relate to blood glucose?</summary>
-    <p data-zh="检测笔测量唾液中的葡萄糖。进食、唾液流速和酸碱度都可能影响读数。要了解唾液读数能否反映个人血糖变化，我们计划在相同时间段内采集配对数据，比较两者的变化幅度和时间差。">The pen senses glucose in saliva. Food, saliva flow and pH can affect the signal. To study how closely it follows blood glucose, we plan to compare paired measurements from the same person over time, looking at both the size and timing of changes.</p>
-    <a class="reference" href="https://www.polyu.edu.hk/rio/research-highlight/technology-showcase/drug-research-and-development-diagnostics/noninvasive-glucose-detection-in-saliva-with-organic-transistors/?sc_lang=en" data-zh="香港理工大学 · 唾液葡萄糖传感研究 ↗">PolyU · Glucose sensing in saliva ↗</a>
-  </details>
+  <div class="background"><h3 data-zh="已有研究给了我们什么起点？">What can we build on?</h3><p data-zh="Shim 等人在实验室里用有机电化学晶体管检测到了微摩尔每升级别的葡萄糖。香港理工大学也开发了面向唾液检测的双栅极传感器。糖序沿用的是酶识别与晶体管读出的思路。我们要研究的是，把它放到手持笔尖后，采样接触、读数时机和记录方式会怎样影响两次测量的可比性。">Shim and colleagues demonstrated glucose detection at micromolar concentrations using an organic electrochemical transistor. A team at PolyU developed a dual-gate sensor for saliva. Glyvia draws on the principle of enzyme recognition and transistor readout. Our design question is how contact at a handheld tip, readout timing and record keeping affect comparisons between samples.</p><div><a class="reference" href="https://pubmed.ncbi.nlm.nih.gov/22303153/" target="_blank" rel="noopener noreferrer" data-zh="Shim 等，Sensors，2009 ↗">Shim et al. · Sensors, 2009 ↗</a><a class="reference" href="https://www.polyu.edu.hk/rio/research-highlight/technology-showcase/drug-research-and-development-diagnostics/noninvasive-glucose-detection-in-saliva-with-organic-transistors/?sc_lang=en" target="_blank" rel="noopener noreferrer" data-zh="香港理工大学 · 唾液葡萄糖传感研究 ↗">PolyU · Saliva glucose sensing ↗</a></div></div>
+  <div id="validation">
+  <div class="study">
+    <div><p class="eyebrow" data-zh="证据解读 · 空腹配对研究">Evidence · Paired fasting measurements</p><h3 data-zh="测准了唾液，就能推算血糖吗？">Can an accurate saliva reading predict blood glucose?</h3><p data-zh="2026 年，Haba 等人的荟萃分析纳入了 25 项研究。在空腹配对数据中，全口唾液葡萄糖与血糖的线性关系很弱。把唾液浓度直接换算成血糖，会丢失大量个体差异。">A 2026 meta-analysis by Haba and colleagues included 25 studies. In the paired fasting data, glucose in whole saliva had only a weak linear relationship with blood glucose. A simple conversion would miss much of the variation between observations.</p><a class="reference" href="https://pubmed.ncbi.nlm.nih.gov/41827247/" target="_blank" rel="noopener noreferrer" data-zh="Haba 等，Journal of Clinical Medicine，2026 ↗">Haba et al. · Journal of Clinical Medicine, 2026 ↗</a></div>
+    <div class="stat"><strong>R² = 0.05</strong><p data-zh="在这组全口唾液数据中，线性模型只能解释约 5% 的变异。这个数衡量的是两个变量的关系，检测笔的准确度需要另行测试。">The linear model explained about 5% of the variation in this whole-saliva analysis. This describes the relationship between two variables. Pen accuracy requires a separate test.</p></div>
+  </div>
+  <div class="plan"><p class="eyebrow" data-zh="验证计划 · 待开展">Validation plan · Proposed studies</p><h3 data-zh="回到早餐前后的两小时">Back to the two hours after breakfast</h3><p class="intro" data-zh="空腹数据留下了一个具体问题。同一个人吃完早餐后，如果血糖先升后降，唾液中的葡萄糖是否也按相同顺序变化？要解释两条记录的差异，我们得先把仪器误差和采样误差分开。">The fasting studies leave a specific question open. If someone’s blood glucose rises and falls after breakfast, does their saliva glucose follow the same sequence? Before comparing those records, we need to separate instrument error from differences in sampling.</p><article><span>01</span><h4><span data-zh="先检验传感器">Test the sensor</span></h4><p data-zh="在已知浓度的标准液中重复测量，用一部分样本建立校准曲线，再用另一部分检验预测值。隔一段时间重测同一浓度，观察信号会不会慢慢偏移。">Measure standards of known concentration. Fit a calibration curve on one set and test its predictions on a separate set. Recheck the same concentration over time to look for drift.</p><p class="metric" data-zh="记录绝对误差、重复测量的离散程度和信号漂移。">Report absolute error, spread across repeats and drift over time.</p></article><article><span>02</span><h4><span data-zh="再检验取样条件">Isolate sampling effects</span></h4><p data-zh="用人工唾液保持葡萄糖浓度不变，分别改变酸碱度、流速和感测面润湿程度。如果某个条件足以改变读数，就需要划出可接受的取样范围。">Hold glucose concentration constant in artificial saliva. Vary pH, flow and surface coverage one at a time. A shift in the signal would identify a condition we need to control or flag.</p><p class="metric" data-zh="比较相对基准的偏差与信号稳定所需时间。">Compare bias from the baseline and time to a stable signal.</p></article><article><span>03</span><h4><span data-zh="最后比较两种样本">Compare paired samples</span></h4><p data-zh="在完成伦理审查、取得知情同意后，计划在多个相似的早餐日，同步采集唾液与参考血糖数据。先对每个人分别分析，再看不同人之间能否复现。">Following ethics approval and informed consent, collect paired saliva and reference blood glucose measurements across comparable breakfast days. Analyze each person’s sequence first, then check whether patterns repeat across people.</p><p class="metric" data-zh="比较变化方向、峰值时间差和跨日重复性。">Compare direction of change, peak timing and consistency across days.</p></article></div></div>
+  <div class="questions"><h3 data-zh="设计中最难处理的情况">Where the design could fail</h3><details><summary data-zh="早餐残留的糖也会被测到吗？">Could the sensor pick up breakfast residue?</summary><p data-zh="如果口腔里还留有食物中的葡萄糖，酶也能识别它。我们计划比较不同餐后间隔和口腔清洁条件下的结果，再确定哪些时间段适合采样。时间轴里的采样点仅用于比较操作次数。">Glucose left in the mouth can also reach the enzyme. We plan to compare sampling intervals and oral cleaning conditions before defining a suitable collection window. The timeline above illustrates workload only.</p></details><details><summary data-zh="笔尖接触时间太短怎么办？">What if the tip loses contact too soon?</summary><p data-zh="我们的设计目标是让读出电路识别未稳定的信号，提示重新取样，并在记录里保留缺测标记。这样，一次失败的取样就不会被当作低读数计入周平均值。">We want the reader to flag an unstable signal and request a new sample. A missing entry should stay marked as missing so that failed contact never pulls down the weekly average.</p></details><details><summary data-zh="如果两种读数的变化对不上呢？">What if the two signals do not move together?</summary><p data-zh="如果同一个人的配对结果在不同日子里无法复现，我们会把显示范围限定为唾液葡萄糖，并保留血糖的独立来源。糖尿病监测和治疗决策应继续依据经验证的医疗设备和医护建议。">If paired patterns fail to repeat across days, we would limit the pen output to saliva glucose and keep blood glucose entries separate. Diabetes care decisions must rely on validated medical devices and clinical guidance.</p></details>
+  </div>
 </section>
 <section id="team" class="section wrap" aria-labelledby="team-title">
   <p class="eyebrow">04 / <span data-zh="团队">Team</span></p>
   <h2 id="team-title" data-zh="一个校园论坛帖子，五个成都学生。">Five students. One school forum post.</h2>
   <p class="intro" data-zh="一次生物技术企业参访，让我们的队长第一次认真想，天天扎手指是什么感受？她在校园论坛发帖，寻找愿意一起研究唾液检测的伙伴。来自成都三所学校的我们，就这样组成了糖序团队。">On a visit to a biotech company, our team lead started thinking about what it feels like to prick a finger every day. She posted on a school forum asking who wanted to explore saliva testing. That’s how five of us from three schools in Chengdu came together.</p>
+<p class="intro" data-zh="最初，我们关心的是糖尿病患者每天采血的体验。后来，晨练前什么时候吃早餐、管理体重时怎样比较两份午餐，也进入了讨论。使用场景变多了，我们反而把研究问题收得更窄，先看同一个人在相似条件下能否得到可重复的记录。">Our starting point was the experience of people who need regular blood tests. We later considered questions about breakfast before training and comparing lunches while managing weight. Those different situations brought us back to one testable question. Can one person get repeatable readings under similar conditions?</p>
   <div class="team">
     <article class="member">
       <span class="avatar" aria-hidden="true" data-zh="贺">HS</span>
@@ -182,11 +184,11 @@
 <footer class="site-footer">
   <div class="wrap">
   <div class="outro"><a href="#top" class="brand" aria-label="Back to top" data-zh-label="返回顶部">glyvia<span data-zh="糖序"></span></a>
-    <span data-zh="多测一次，少一分担心。">Check More. Worry Less.</span><a class="back" href="#top" aria-label="Back to top" data-zh-label="返回顶部">↑</a></div>
+    <span data-zh="成都 · 学生研究项目">Student research · Chengdu</span><a class="back" href="#top" aria-label="Back to top" data-zh-label="返回顶部">↑</a></div>
   <p data-zh="糖序是康莱德挑战赛 2026–2027 学生研究项目。产品与 App 均为概念设计，模拟读数仅供演示，不用于诊断或治疗决策。">Glyvia is a student research project for the 2026–2027 Conrad Challenge. The device and app are concepts. Simulated readings are for demonstration only and cannot guide diagnosis or treatment.</p>
   <p class="copy">© 2026 Glyvia · glyvia.us</p>
   </div>
 </footer>
-<script src="site.js?v=pen2" defer></script>
+<script src="site.js?v=study1" defer></script>
 </body>
 </html>
