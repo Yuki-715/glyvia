@@ -169,23 +169,23 @@ setupNavHighlight();
 const aliases = { '#solution': '#product' };
 if (Object.hasOwn(aliases, location.hash)) location.replace(aliases[location.hash]);
 
-// A sampling schedule, deliberately without simulated glucose concentrations.
+// Each scenario uses localized text so language changes retain the selected time.
 function setupComparison() {
-  const area = document.querySelector('.comparison');
-  const buttons = [...area.querySelectorAll('[data-time]')];
-  function refresh() {
-    const chosen = buttons.filter(b => b.getAttribute('aria-pressed') === 'true');
-    const times = [0, ...chosen.map(b => Number(b.dataset.time)), 120];
-    area.querySelectorAll('[data-count]').forEach(n => n.textContent = times.length);
-    area.querySelectorAll('[data-point]').forEach(n => {
-      n.classList.toggle('on', times.includes(Number(n.dataset.point)));
-    });
-    area.querySelector('#gap').textContent = Math.max(...times.slice(1).map((end,i) => end - times[i]));
-  }
-  buttons.forEach(button => button.addEventListener('click', () => {
-    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-    refresh();
-  }));
-  refresh();
+  const choice = document.getElementById('extra-check');
+  const comparison = document.getElementById('alternatives');
+  const addedTime = comparison.querySelector('.added');
+  const results = [...comparison.querySelectorAll('.methods article')].map(
+    method => method.querySelectorAll('strong')
+  ).filter(pair => pair.length === 2);
+  results.push(comparison.querySelectorAll('.takeaway'));
+  choice.addEventListener('click', () => {
+    const extra = choice.getAttribute('aria-checked') !== 'true';
+    choice.setAttribute('aria-checked', String(extra));
+    addedTime.hidden = !extra;
+    for (const [two, three] of results) {
+      two.hidden = extra;
+      three.hidden = !extra;
+    }
+  });
 }
 setupComparison();
