@@ -168,24 +168,3 @@ setupNavHighlight();
 // Keep existing links to the demo and research working.
 const aliases = { '#solution': '#product' };
 if (Object.hasOwn(aliases, location.hash)) location.replace(aliases[location.hash]);
-
-// Each scenario uses localized text so language changes retain the selected time.
-function setupComparison() {
-  const choice = document.getElementById('extra-check');
-  const comparison = document.getElementById('alternatives');
-  const addedTime = comparison.querySelector('.added');
-  const results = [...comparison.querySelectorAll('.methods article')].map(
-    method => method.querySelectorAll('strong')
-  ).filter(pair => pair.length === 2);
-  results.push(comparison.querySelectorAll('.takeaway'));
-  choice.addEventListener('click', () => {
-    const extra = choice.getAttribute('aria-checked') !== 'true';
-    choice.setAttribute('aria-checked', String(extra));
-    addedTime.hidden = !extra;
-    for (const [two, three] of results) {
-      two.hidden = extra;
-      three.hidden = !extra;
-    }
-  });
-}
-setupComparison();
