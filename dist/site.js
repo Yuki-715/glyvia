@@ -38,7 +38,7 @@ function setupLanguageSwitcher() {
       element, attribute, original: element.getAttribute(attribute), translation: element.getAttribute(key),
     }));
   });
-  const sections = [...document.querySelectorAll('main > section, #explore, #app, #alternatives, #validation, .plan, .questions')];
+  const sections = [...document.querySelectorAll('main > section, .gallery, #explore, #app, #alternatives, #validation, .plan, .questions')];
   const header = document.querySelector('.site-header');
   let current = 'en';
 
@@ -84,62 +84,6 @@ function setupLanguageSwitcher() {
   window.addEventListener('popstate', () => renderLanguage(languageFromUrl()));
   group.hidden = false;
 }
-// Keep the original product renders intact. Only the viewport changes.
-const app = document.getElementById('app');
-const zoom = document.querySelector('#zoom');
-const viewButtons = [...app.querySelectorAll('[data-view]')];
-const zoomButtons = [...zoom.querySelectorAll('[data-switch]')];
-const notes = [...app.querySelectorAll('.insight p')];
-let activeView = 0;
-function selectView(index) {
-  activeView = index;
-  app.dataset.page = String(index);
-  [viewButtons,zoomButtons].forEach(group => group.forEach((button,i) => {
-    button.setAttribute('aria-pressed', String(i === index));
-  }));
-  notes.forEach((note,i) => { note.hidden = i !== index; });
-}
-function openPreview(index) {
-  selectView(index);
-  zoom.showModal();
-}
-viewButtons.forEach((button,i) => button.addEventListener('click', () => selectView(i)));
-zoomButtons.forEach((button,i) => button.addEventListener('click', () => selectView(i)));
-app.querySelectorAll('[data-screen]').forEach((button,i) => button.addEventListener('click', () => openPreview(i)));
-app.querySelector('.enlarge').addEventListener('click', () => openPreview(activeView));
-zoom.querySelector('.close').addEventListener('click', () => zoom.close());
-zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
-zoom.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    selectView(1 - activeView);
-    zoomButtons[activeView].focus();
-  }
-});
-selectView(0);
-const peek = document.querySelector('.peek');
-const detail = document.getElementById('pen-detail');
-function setDetail(open) {
-  peek.setAttribute('aria-expanded', String(open));
-  detail.hidden = !open;
-}
-peek.addEventListener('click', () => setDetail(detail.hidden));
-document.addEventListener('click', event => {
-  if (!detail.hidden && !event.target.closest('.photo')) setDetail(false);
-});
-document.addEventListener('keydown', event => {
-  if (!detail.hidden && event.key === 'Escape') {
-    setDetail(false);
-    peek.focus();
-  }
-});
-const frame = document.querySelector('#explore iframe');
-window.addEventListener('message', event => {
-  const height = event.data?.glyviaHeight;
-  if (event.source === frame.contentWindow && event.origin === location.origin && Number.isFinite(height)) {
-    frame.style.height = Math.max(300, Math.min(1500, height)) + 'px';
-  }
-});
-
 function setupNavHighlight() {
   const links = [...document.querySelectorAll('#site-nav a')];
   const sections = links.map(link => document.querySelector(link.hash));
@@ -168,3 +112,75 @@ setupNavHighlight();
 // Keep existing links to the demo and research working.
 const aliases = { '#solution': '#product' };
 if (Object.hasOwn(aliases, location.hash)) location.replace(aliases[location.hash]);
+
+const all = selector => [...document.querySelectorAll(selector)];
+const one = selector => document.querySelector(selector);
+function choose(buttons, panels, index) {
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  panels.forEach((panel,i) => panel.hidden = i !== index);
+}
+all('.step').forEach((btn,i) => btn.onclick = () => choose(all('.step'),all('.screen'),i));
+all('.tabs button').forEach((btn,i) => btn.onclick = () => {
+  choose(all('.tabs button'),all('.plate'),i);
+  all('.gallery article').forEach((el,j) => el.hidden = i !== j);
+});
+const tour = one('.tour');
+const parts = all('.pin');
+const play = one('.play');
+let current = 0, timer;
+function showPart(n) {
+  current = (n + parts.length) % parts.length;
+  tour.dataset.stage = current;
+  choose(parts, all('.stage article'),current);
+}
+function setPlaying(playing) {
+  clearInterval(timer);
+  timer = null;
+  one('.play i').textContent = playing ? 'Ⅱ' : '▶';
+  all('.play span').forEach((el,i) => el.hidden = i !== Number(playing));
+  if (playing) {
+    timer = setInterval(() => {
+      if (current === parts.length-1) setPlaying(false);
+      else showPart(current + 1);
+    },8000);
+  }
+  tour.classList.toggle('stopped',!playing);
+}
+function selectPart(n) { setPlaying(false); tour.classList.remove("stopped"); showPart(n); }
+parts.forEach((btn,i) => btn.onclick = () => selectPart(i));
+one('.prev').onclick = () => selectPart(current - 1);
+one('.next').onclick = () => selectPart(current + 1);
+play.onclick = () => {
+  if (!timer && current === 3) showPart(0);
+  setPlaying(!timer);
+};
+showPart(0);
+one('.playlink').onclick = () => {
+  showPart(0);
+  setPlaying(true);
+};
+document.addEventListener('visibilitychange',() => { if (document.hidden && timer) setPlaying(false); });
+new IntersectionObserver(([entry])=>{
+  if (!entry.isIntersecting && timer && location.hash!=='#explore') setPlaying(false);
+}).observe(tour);
+const modal = one('#zoom'), canvas = one('#zoom figure'), photo = one('#zoom img');
+function resizeImage(large) {
+  canvas.classList.toggle('large',large);
+  all('.scale').forEach((el,i) => el.hidden = i !== Number(large));
+  canvas.scrollLeft = (canvas.scrollWidth-canvas.clientWidth)/2;
+  canvas.scrollTop = (canvas.scrollHeight-canvas.clientHeight)/2;
+}
+all('.magnify').forEach(btn => btn.onclick = () => {
+  const source = btn.parentNode.parentNode.classList.contains('hero-image') ? one('.hero-image img') : btn.parentNode.querySelector('img');
+  photo.src = source.src;
+  photo.alt = source.alt;
+  modal.showModal();
+  resizeImage(false);
+});
+all('.scale').forEach((btn,i) => btn.onclick = () => {
+  resizeImage(i===0);
+  all('.scale')[1-i].focus();
+});
+one('.close').onclick = () => modal.close();
+modal.onclick = event => {if (event.target===modal) modal.close();};
+
