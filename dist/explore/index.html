@@ -1,1 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glyvia · Interactive strip</title><script>location.replace('/'+location.search+'#explore')</script></head><body><a href="/#explore">Glyvia · Explore the strip / 查看试纸原理</a></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glyvia · Interactive sensor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffffff;color:#143e38;font:15px/1.55 system-ui,"PingFang SC",sans-serif}button,input{font:inherit;cursor:pointer;color:inherit}button{background:none;border:0;padding:0}button:focus-visible,input:focus-visible{outline:2px solid #165c4c;outline-offset:-2px}
+main{padding:clamp(15px,2.7vw,34px)}header,.bar,.meta,nav button{display:flex;align-items:center;gap:12px}header,.meta{justify-content:space-between}header{margin-bottom:20px}h2,h3,p{margin:0}h2{font-weight:530;font-size:clamp(20px,2.7vw,33px);letter-spacing:-.035em}small,.num,time{font:12px ui-monospace,monospace;color:#b64824;letter-spacing:.08em}small{display:block;margin-bottom:7px}#lang,.tag{border:1px solid #ddc7ba;border-radius:24px;padding:6px 13px;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 25%;gap:clamp(16px,3vw,40px)}#stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:#e0f1eb;overflow:hidden;border-radius:14px}canvas,img,#dots{position:absolute;inset:0;width:100%;height:100%}img{object-fit:cover}canvas{cursor:crosshair}#dots{pointer-events:none}.dot{position:absolute;transform:translate(-50%,-50%);height:36px;width:36px;pointer-events:auto;border-radius:50%;display:grid;place-items:center}.dot:before{content:'';width:10px;height:10px;border-radius:50%;background:#d54714;border:2px solid #ffffff;box-shadow:0 0 0 1px #a23b15,0 0 0 6px #e55e253d,0 1px 8px #000}.dot:hover:before,.dot.active:before{background:#8a2c11;box-shadow:0 0 0 2px white,0 0 0 9px #ed5b374d}
+.bar{padding:9px 0;gap:10px}#play{width:36px;height:36px;background:#136759;color:#ffffff;border-radius:50%;flex:none;display:grid;place-items:center}svg{width:19px;height:19px;fill:currentColor}#restart{display:grid;place-items:center;width:30px;height:38px}input{min-width:0;width:100%;height:30px;accent-color:#136759}time{white-space:nowrap;font-size:12px;letter-spacing:0;color:#715447}
+nav button{width:100%;text-align:left;padding:15px 5px;color:#47605d;border-bottom:1px solid #d7e7df}nav button[aria-current=true]{color:#13594e;font-weight:600}nav button[aria-current=true]:after{content:'●';margin-left:auto;font-size:9px}nav button:hover,.tag:hover{color:white;background:#f1f7f2}.num{color:inherit}#parts{display:flex;flex-wrap:wrap;gap:7px}#hint{font-size:13px;color:#715449;margin:19px 0 10px}.tag.active{border-color:#cf6a1f;color:#a63a15;background:#e0f1eb}
+article{position:relative;border-top:1px solid #d7e7df;padding:13px 36px 0 0;min-height:108px}article.open{background:#f3f9f7;padding:13px 36px 13px 16px;border:1px solid #b7d8cc;border-radius:12px;animation:appear .18s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(5px)}}h3{font-size:17px;color:#135c50;font-weight:550;margin-bottom:3px}p{color:#425d55}#close{position:absolute;right:0;top:0;width:38px;height:38px;font-size:22px}#note{font-size:12px;color:#536963;margin-top:12px}
+@media(max-width:730px){.grid{display:flex;flex-direction:column;gap:10px}aside{display:contents}nav{order:-1;display:flex}nav button{font-size:12px;line-height:1.25;display:block;padding:5px 2px 9px;text-align:center;flex:1}nav button[aria-current=true]{border-bottom:2px solid}nav button[aria-current=true]:after{display:none}.num{display:block;font-size:10px;margin-bottom:3px}header{margin-bottom:10px}article{min-height:112px;font-size:14px}#hint{margin:0 0 8px}#lang{padding:5px 8px}#note{margin-top:6px}time{font-size:10px}.bar{gap:5px}.tag{font-size:12px;padding:6px 10px}#stage{margin:0 -9px}h3{font-size:16px}}
+.dot.active:after{content:attr(title);position:absolute;bottom:36px;left:50%;transform:translateX(-50%);background:#165f53;color:#ffffff;padding:5px 10px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 2px 16px #0008}.dot.left:after{left:0;transform:none}.dot.right:after{left:auto;right:0;transform:none}.dot.low:after{bottom:auto;top:36px}.dot.active{z-index:3}button:hover{color:#135c50}
+nav button[aria-current=true]{background:#e0f1eb;border-radius:10px;border-color:transparent}nav button{padding-inline:10px}.dot:before{box-shadow:0 0 0 1px #166c59,0 0 0 6px #18836537,0 1px 5px #84341652}.dot.active:after{box-shadow:0 3px 9px #853b2029}#play:hover{background:#095348;color:white}.tag:hover,nav button:hover{color:#135c50}#stage{box-shadow:0 0 0 1px #9b67442b}small{font-weight:600}h2,h3{font-weight:650}@media(max-width:730px){nav button{padding-inline:1px}}
+
+[hidden]{display:none!important}body{background:#f6f3ed;color:#122e29}
+main{padding:clamp(14px,2.5vw,32px)}
+#stage{border-radius:17px;background:#e9f2ee;box-shadow:none}
+#gl{cursor:grab;touch-action:none}#gl:active{cursor:grabbing}
+#stage aside{position:absolute;right:10px;top:10px;display:flex;gap:5px;z-index:4}
+#stage aside button{background:#fffefaed;border:1px solid #184f4533;border-radius:50%;font:22px/1 Arial;width:36px;height:36px;color:#16342f}
+header h2{font:500 clamp(22px,2.45vw,36px)/1.3 Georgia,'Songti SC','Noto Serif CJK SC',serif}
+html:lang(zh) header h2{font-weight:700}
+#hint,article p,nav button,#parts button{color:#142f2a}#hint{font-size:15px}
+article p{font-size:16px}article{min-height:121px}
+.tag{background:white;border-color:#c8d1c9;font-size:15px}
+.tag.active,nav button[aria-current=true],nav button[aria-current=true]:hover{background:#133f36;color:white}
+.dot:before,.dot.active:before{background:#156c60;box-shadow:0 0 0 6px #2978654a,0 0 0 1px #085f4a}
+#note{display:none}body.standalone main{max-width:1400px;margin:auto}
+body:not(.standalone) header{display:none}
+@media(max-width:730px){#stage aside{right:5px;top:6px}#stage aside button{width:31px;height:31px;font-size:19px}.tag{font-size:14px}#hint{font-size:14px}article{min-height:133px}article p{font-size:15px}nav button{font-size:13px}.num{display:none}#stage{margin:0}main{padding:12px 10px}}
+</style>
+<main><header><div><h2></h2></div><button id="lang">EN</button></header>
+<div class="grid"><section><div id="stage"><img id="still" alt="" hidden><canvas id="gl"></canvas><div id="dots"></div><aside id="orbit"><button id="less">−</button><button id="more">+</button><button id="home">↺</button></aside></div>
+<div class="bar"><button id="play"></button><button id="restart"><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><input type="range" min="0" max="39.5" step=".05" value="0"><time></time></div>
+<article aria-live="polite"><h3></h3><p></p><button id="close" hidden>×</button></article></section>
+<aside><nav></nav><div><p id="hint"></p><div id="parts"></div></div></aside></div><p id="note"></p></main>
+<script>
+function loadScript(file,done){
+ const s=document.createElement('script');s.src=file+'?v=orbit4';
+ if(done)s.onload=s.onerror=done;
+ document.body.appendChild(s);
+}
+const player=()=>loadScript('tour.js'),probe=document.createElement('canvas');
+const hardware=probe.getContext('webgl2')||probe.getContext('webgl');
+if(hardware){hardware.getExtension('WEBGL_lose_context')?.loseContext();loadScript('model.js',player)}
+else player();
+</script></html>

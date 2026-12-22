@@ -68,7 +68,7 @@ function setupLanguageSwitcher() {
 
       // Keep the section the reader is looking at in place when text length changes.
       const readingLine = header.getBoundingClientRect().bottom + 24;
-      const section = sections.filter(item => item.getBoundingClientRect().top <= readingLine).pop() || sections[0];
+      const section = sections.filter(item => item.getClientRects().length && item.getBoundingClientRect().top <= readingLine).pop() || sections[0];
       const previousTop = section?.getBoundingClientRect().top;
       renderLanguage(language);
 
@@ -155,10 +155,7 @@ play.onclick = () => {
   setPlaying(!timer);
 };
 showPart(0);
-one('.playlink').onclick = () => {
-  showPart(0);
-  setPlaying(true);
-};
+
 document.addEventListener('visibilitychange',() => { if (document.hidden && timer) setPlaying(false); });
 new IntersectionObserver(([entry])=>{
   if (!entry.isIntersecting && timer && location.hash!=='#explore') setPlaying(false);
@@ -172,6 +169,8 @@ function resizeImage(large) {
 }
 all('.magnify').forEach(btn => btn.onclick = () => {
   const source = btn.parentNode.parentNode.classList.contains('hero-image') ? one('.hero-image img') : btn.parentNode.querySelector('img');
+  photo.classList.toggle('silhouette',btn.dataset.photo==='board');
+  photo.classList.toggle('lines',btn.dataset.photo==='layout');
   photo.src = source.src;
   photo.alt = source.alt;
   modal.showModal();
@@ -184,3 +183,15 @@ all('.scale').forEach((btn,i) => btn.onclick = () => {
 one('.close').onclick = () => modal.close();
 modal.onclick = event => {if (event.target===modal) modal.close();};
 
+
+const legacy=one('#original iframe');
+window.addEventListener('message',event=>{
+  if(event.origin===location.origin&&event.source===legacy.contentWindow&&Number.isFinite(event.data?.glyviaHeight))
+    legacy.style.height=Math.min(1600,Math.max(340,event.data.glyviaHeight+2))+'px';
+});
+one('.expand').onclick=()=>{
+ const expanded=one('#viewer').classList.toggle('expanded');
+ document.body.classList.toggle('immersive',expanded);
+ one('.expand').textContent=expanded?'×':'⛶';
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('immersive'))one('.expand').click()});
