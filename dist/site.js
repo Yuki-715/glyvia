@@ -188,10 +188,10 @@ one('.close').onclick = () => modal.close();
 modal.onclick = event => {if (event.target===modal) modal.close();};
 
 
-const legacy=one('#original iframe');
+const stripTour=one('#original iframe');
 window.addEventListener('message',event=>{
-  if(event.origin===location.origin&&event.source===legacy.contentWindow&&Number.isFinite(event.data?.glyviaHeight))
-    legacy.style.height=Math.min(1600,Math.max(340,event.data.glyviaHeight+2))+'px';
+  if(event.origin===location.origin&&event.source===stripTour.contentWindow&&Number.isFinite(event.data?.glyviaHeight))
+    stripTour.style.height=Math.min(1600,Math.max(340,event.data.glyviaHeight+2))+'px';
 });
 one('.expand').onclick=()=>{
  const expanded=one('#viewer').classList.toggle('expanded');
@@ -199,3 +199,11 @@ one('.expand').onclick=()=>{
  one('.expand').textContent=expanded?'×':'⛶';
 };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('immersive'))one('.expand').click()});
+
+window.addEventListener('message',event=>{
+ if(event.source!==stripTour.contentWindow||event.origin!==location.origin||typeof event.data?.theater!=='boolean')return;
+ document.body.classList.toggle('wideTour',event.data.theater)
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.body.classList.contains('wideTour'))stripTour.contentWindow.postMessage('exitTour',location.origin)
+});

@@ -1,148 +1,180 @@
+(()=>{
 'use strict';
-const $=s=>document.querySelector(s),M=window.model;
-let en=document.documentElement.lang==='en',host;
+const $=q=>document.querySelector(q),stageEl=$('#frame'),view=$('#theater'),pins=$('#pins'),range=$('input'),play=$('#play');
+let canvas=$('#world'),host=null,model=null;
 try{if(parent!==window)host=parent.document.documentElement}catch{}
-if(host)en=host.lang==='en';else en=!location.search.includes('lang=zh');
-const L=(zh,eng)=>en?eng:zh;
-let turn=0, tilt=0, zoomScale=1, moved=false;
-function resetView(){turn=0;tilt=0;zoomScale=1}
-window.inspectCamera=(cam,distance,frame)=>{
- if (!turn && !tilt && zoomScale===1) return;
- const aim=cam.position.clone();
- const fwd=cam.getWorldDirection(aim.clone());
- aim.addScaledVector(fwd,distance);
- const off=cam.position.clone().sub(aim);
- const up=cam.up.clone().normalize();
- const right=fwd.clone().cross(up).normalize();
- off.applyAxisAngle(right,tilt).applyAxisAngle(up,turn);
- cam.position.copy(aim).addScaledVector(off,1/zoomScale);
- cam.lookAt(aim);cam.updateMatrixWorld();
-};
-function review(){pause();M.renderAt(t);markers()}
-function scaleView(delta){zoomScale=Math.max(.58,Math.min(3.7,zoomScale*delta));review()}
-const surface=$('#gl');
-let press=null;
-surface.onpointerdown=e=>{
- moved=false;surface.setPointerCapture(e.pointerId);press=[e.clientX,e.clientY,turn,tilt]
-};
-surface.onpointermove=e=>{
- if(!press)return;
- const dx=e.clientX-press[0],dy=e.clientY-press[1];
- if(Math.hypot(dx,dy)<4&&!moved)return;
- moved=true;turn=press[2]-dx*.01;tilt=Math.max(-.98,Math.min(.98,press[3]-dy*.008));review();
-};
-surface.onpointerup=surface.onpointercancel=()=>press=null;
-$('#less').onclick=()=>scaleView(.8);$('#more').onclick=()=>scaleView(1.25);
-surface.ondblclick=$('#home').onclick=()=>{resetView();review()};
-surface.addEventListener('wheel',e=>{if (!e.ctrlKey&&!e.shiftKey)return;e.preventDefault();scaleView(Math.exp(-e.deltaY*.002))},{passive:false});
-
+if(host)document.body.classList.add('embed');
+let en=host?host.lang==='en':new URLSearchParams(location.search).get('lang')!=='zh';
+let t=0,chapter=0,choice='',playing=false,first=true,raf=0,prev=0,az=0,el=0,zoom=1,wide=false;
+const txt=(zh,eng)=>en?eng:zh;
+const tr=pair=>pair[Number(en)];
 const steps=[
-[0,4.65,'结构','Design','传感器由哪些部分组成？','Inside the sensor','薄膜上排列着栅极、源极和漏极。点选发光标记，查看每个部件的作用。','Explore the gate, source and drain on the flexible film. Select a glowing marker to inspect a part.','gate channel chip source drain base'],
-[7,9.55,'采样','Sample','唾液接触传感器','Saliva reaches the sensor','这里放大了唾液接触传感器的过程。唾液沿感测面铺开，把葡萄糖带到栅极。','This close-up shows saliva spreading over the sensing surface and carrying glucose to the gate.','sensor tongue water'],
-[14,16.25,'识别','Detect','酶识别葡萄糖','Recognising glucose','葡萄糖扩散到栅极附近，葡萄糖氧化酶催化反应，引起栅极界面的电势变化。','Glucose diffuses to the gate. Glucose oxidase catalyses a reaction that changes the potential at the gate interface.','enzyme glucose gate'],
-[19,22.1,'转换','Convert','化学变化如何变成电流信号？','From chemistry to current','栅极电势的变化使离子在电解质与有机沟道之间重新分布，改变源极与漏极之间的电流。','A change in gate potential redistributes ions between the electrolyte and the organic channel, changing the source–drain current.','channel ions drain'],
-[29.9,35.7,'读数','Readout','记录唾液葡萄糖信号','Recording the signal','读出电路处理电流信号，手机端展示带时间戳的变化趋势。画面中的数值仅作界面示例。','The circuit processes the current signal. The phone shows a time-stamped trend with illustrative values.','chip phone sensor']];
-const parts={
-base:['柔性基底','Flexible film','这层薄膜支撑电极和走线，让传感器能贴合弯曲的表面。','The film supports the electrodes and traces while allowing the sensor to flex.'],
-gate:['栅极','Gate','栅极表面的酶促反应改变界面电势，进而调节有机沟道的导电性。','The enzyme reaction changes the potential at the gate interface, which modulates channel conductivity.'],
-channel:['有机沟道','Organic channel','源极和漏极之间的 PEDOT:PSS 薄膜会随离子进入或离开而改变导电性。','Ions move into or out of the PEDOT:PSS film between the source and drain, changing its conductivity.'],
-source:['源极','Source','源极是沟道一端的金属接触点，和漏极一起构成测量电流的通路。','This metal contact forms one end of the current path through the channel.'],
-drain:['漏极','Drain','读出电路测量漏极电流的变化，从而追踪沟道导电性的变化。','Changes in drain current tell the circuit how the conductivity of the channel has changed.'],
-chip:['读出电路','Readout circuit','电路采集微小的电流变化，经过滤波和校准后，将信号传给读数端。','The circuit collects small current changes, filters and calibrates the signal, then sends it to the reader.'],
-sensor:['感测面','Sensor','柔性传感器的感测面接触唾液，栅极上的酶与唾液中的葡萄糖发生作用。','Saliva wets the flexible sensor, bringing glucose to the enzyme on its gate.'],
-tongue:['口内示意','Oral cavity','动画用舌下的唾液展示芯片如何接触样本。这是我们早期研究的口内采样方式。','The animation uses the area under the tongue to illustrate contact with saliva. This was our early approach to sampling.'],
-water:['唾液薄膜','Saliva film','唾液把葡萄糖带到感测层，其中的离子也参与栅极与沟道之间的信号传递。','Saliva carries glucose to the sensing layer. Its ions also help couple the gate to the channel.'],
-enzyme:['葡萄糖氧化酶','Glucose oxidase','固定在栅极上的酶催化葡萄糖氧化，使传感器能选择性地响应葡萄糖。','This enzyme on the gate catalyses glucose oxidation, helping the sensor respond selectively to glucose.'],
-glucose:['葡萄糖','Glucose','这是唾液中待检测的分子。它扩散到酶的活性位点，参与氧化反应。','This is the molecule being sensed in saliva. It diffuses to the enzyme’s active site and undergoes oxidation.'],
-ions:['离子','Ions','离子移动改变有机沟道内可移动电荷的数量，进而改变电流。','Ion movement changes the number of mobile charge carriers in the channel and therefore the current.'],
-phone:['手机读数端','Mobile reader','手机界面展示信号随时间的变化。示例数字不用于判断血糖或调整治疗。','The display illustrates a trend over time. Its sample numbers are unsuitable for blood glucose or treatment decisions.']};
-let t=4.65,i=0,selected='',playing=false,last=0,raf,langFlag=en;
-const slider=$('input'),play=$('#play'),stage=$('#stage'),dots=$('#dots');
-const stamp=x=>String(Math.floor(x)).padStart(2,'0');
-function btn(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
-function text(){
-let s=steps[i],p=parts[selected];
-$('h3').textContent=p?p[+en]:s[4+Number(en)];
-$('article p').textContent=p?p[2+Number(en)]:s[6+Number(en)];
-$('article').classList.toggle('open',!!p);$('#close').hidden=!p;
-for(const b of document.querySelectorAll('[data-part]')){
-b.classList.toggle('active',b.dataset.part===selected);b.setAttribute('aria-pressed',b.dataset.part===selected)}
+ {at:0,pose:3.74,name:['送样','Sample'],title:['采集棒轻触吸样口','From swab to strip'],body:['采集棒只需接触试纸末端的圆孔。唾液润湿入口后，毛细作用把样本引入狭窄的流道。','A swab touches the round inlet at the tip of the strip. As saliva wets the inlet, capillary action draws the sample into a narrow channel.'],options:['inlet'],pins:[['inlet',1]]},
+ {at:7,pose:12.56,name:['分流','Split'],title:['一份唾液，两条路径','One sample, two paths'],body:['在分岔口，一部分唾液进入电化学腔，另一部分沿旁路抵达光学腔。点选按钮可单独追踪每条路径。','At the fork, part of the sample enters the electrode chamber. The rest follows the bypass to the optical chamber. Choose a path to trace it.'],options:['all','ec','op'],pins:[['fork',1],['ec',-1],['op',1]]},
+ {at:14,pose:17,name:['电化学','Current'],title:['两枚工作电极，两路电流','Two working electrodes, two currents'],body:['读出器对照检测电流与空白电流，了解背景信号的影响。点选四枚电极，查看它们如何配合。','The reader compares the sensing current with a blank to study the background signal. Select any of the four electrodes to explore its role.'],options:['a','b','re','ce'],pins:[['a',-1],['b',-1],['ce',1],['re',1]]},
+ {at:22,pose:27.73,name:['光学','Light'],title:['光穿过唾液，又折返回来','Light travels through saliva and back'],body:['两束光从透明底膜下方照入样本。顶部白色漫反射层将部分光送回下方的 AS7341 传感器。切换波长，跟着光束走一遍。','Light enters through the clear base. The white layer above the sample scatters some light back to the AS7341 sensor below. Select a wavelength to trace its path.'],options:['both','violet','red'],pins:[['film',-1],['violet',1],['chip',1],['red',1]]},
+ {at:31.5,pose:36.15,name:['记录','Record'],title:['两路信号，同一次取样','One record for both signals'],body:['读出器将这次采样的电流与反射光强数字化，通过 USB-C 传给手机。点按保存，看看这次采样会怎样记录。','The reader digitises the current and reflected light intensity and sends them to the phone over USB-C. Tap Save to make a sample entry.'],options:['save'],pins:[['device',-1],['usb',1]]}
+];
+const detail={
+ inlet:[['吸样口','Inlet'],['入口位于试纸的干触点对侧。采集棒把唾液带到圆孔，读出器和手机留在口腔外。','The inlet sits opposite the electrical contacts. Only the swab touches the mouth. The electronics stay outside.']],
+ fork:[['分岔口','Fork'],['分岔口把同一次采集的唾液分给两个腔室，无需为每一路分别取样。','A single inlet feeds both chambers, so both signals come from the same collection.']],
+ ec:[['电化学腔','Electrodes'],['较短的流道将样本引向四枚电极。亮起的部分显示这一路经过的位置。','The shorter branch leads to four electrodes. The highlighted path shows how the saliva gets there.']],
+ op:[['光学腔','Optics'],['这条旁路绕开电极区，把同一份唾液送到透明的光学腔。','This channel bypasses the electrodes and carries saliva to the transparent optical chamber.']],
+ a:[['WE_A','WE_A'],['检测工作电极接触样本，读出器采集这一路的电流，并与空白电极的电流对照。','The sensing electrode contacts the sample. The reader measures its current for comparison with the blank.']],
+ b:[['WE_B','WE_B'],['空白工作电极与检测电极接触同一份样本。它的电流提供背景参照。','The blank electrode contacts the same saliva. Its current gives a reference for the background response.']],
+ re:[['RE','RE'],['参比电极提供稳定的电位基准，读出器据此控制工作电极的电位。','The reference electrode provides the potential against which the reader controls the working electrodes.']],
+ ce:[['CE','CE'],['两侧弧形部分属于同一枚对电极。它与工作电极形成电流回路。','Both arcs are part of the counter electrode. It completes the current path with the working electrodes.']],
+ film:[['漫反射层','Reflector'],['上方白色材料把入射光散射到多个方向。其中一部分再次穿过唾液，抵达下方的接收器。','The white surface scatters light in many directions. Some passes back through the sample to the detector.']],
+ violet:[['405 nm','405 nm'],['紫光从左侧光源出发，穿过透明底膜和唾液层。白色漫反射层将部分光反射到中央的接收器。','Violet light travels from the left LED through the clear film and saliva. Some returns to the central detector after scattering.']],
+ red:[['660 nm','660 nm'],['红光从右侧照入同一份样本。光源和接收器之间的遮光板用于减少直射光的干扰。','The right LED sends red light through the same sample. A light shield limits direct light reaching the detector.']],
+ chip:[['AS7341','AS7341'],['光学传感器位于两个光源之间，记录穿过样本再反射回来的光强。','The optical sensor between the LEDs records the intensity of light returning through the sample.']],
+ usb:[['USB-C','USB-C'],['USB-C 接口把读出器和手机连接起来，传输两路数字信号。','The USB-C connector carries both digitised signals from the reader to the phone.']],
+ device:[['读出器','Reader'],['六枚干触点连接电极和电路板。光源与光学传感器装在读出器里，对准试纸的透明窗口。','Six dry contacts connect the strip to the circuit board. The LEDs and detector align with the clear window in the strip.']],
+ save:[['保存示例记录','Save example'],['早餐前 · 07:20。手机把两路信号和采样时间放在同一条记录中。这是界面演示，刷新后重置。','Before breakfast · 07:20. Both signals and the collection time share one entry. This demonstration resets when the page reloads.']],
+ all:[['两条路径','Both paths']],both:[['双光源','Both LEDs']]
+};
+const headings={a:['WE_A · 检测工作电极','WE_A · Sensing electrode'],b:['WE_B · 空白工作电极','WE_B · Blank electrode'],re:['RE · 参比电极','RE · Reference electrode'],ce:['CE · 对电极','CE · Counter electrode'],save:['示例记录已保存','Example saved'],chip:['AS7341 · 光学传感器','AS7341 · Optical sensor']};
+const automatic=()=>chapter===4&&t>=37.75&&!choice;
+function resetView(){az=0;el=0;zoom=1}
+function pause(){tracing=false;playing=false;cancelAnimationFrame(raf);buttons()}
+function buttons(){
+ $('#glyph').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');
+ label(play,playing?txt('暂停','Pause'):t>=39?txt('重新播放','Replay'):txt('播放','Play'))
 }
-function chapter(){
-let s=steps[i];
-$('nav').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j));
-$('#parts').replaceChildren();
-for(const k of s[8].split(' ')){
-let b=btn($('#parts'),parts[k][+en],()=>inspect(k,true));b.className='tag';b.dataset.part=k}
-text();
+function label(b,name){b.setAttribute('aria-label',name);b.title=name}
+function button(container,name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;container.appendChild(b);return b}
+let tracing=false;
+let currentUI='';
+function ui(force=false){
+ const id=[chapter,choice,en,automatic()].join('|');if(!force&&id===currentUI)return;
+ currentUI=id;
+ const s=steps[chapter],key=automatic()?'save':choice;
+ const line=key&&detail[key][1];
+ $('h2').textContent=tr(line?(headings[key]||detail[key][0]):s.title);
+ $('p').textContent=tr(line||s.body);
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===chapter));
+ const modes=$('#modes'),focus=document.activeElement?.dataset?.key;
+ modes.replaceChildren();pins.replaceChildren();
+ for(const k of s.options){
+  const name=k==='inlet'?txt('再送一滴','Apply a drop'):k==='save'&&key==='save'?txt('重新演示','Start over'):tr(detail[k][0]);
+  const b=button(modes,name,()=>select(k));b.dataset.key=k;
+  if(!['inlet','save'].includes(k))b.setAttribute('aria-pressed',k===choice||(!choice||!s.options.includes(choice))&&['all','both'].includes(k));
+  if(k==='violet'||k==='red')b.style.setProperty('--dot',k==='violet'?'#af87ff':'#ff7073');
+  if(k===focus)b.focus({preventScroll:true})
+ }
+ for(const [k,side] of s.pins){
+  const b=button(pins,tr(detail[k][0]),()=>select(k,true));b.dataset.point=k;b.dataset.side=side;b.classList.toggle('under',side===1);b.setAttribute('aria-pressed',key===k);
+ }
 }
-function inspect(k,focus=false){
-pause();
-if(focus&&M){resetView();let target=({water:11.48,ions:21.5,drain:22.1,chip:i===4?31:4.65,gate:i===2?17.9:4.65})[k]??steps[i][1];seek(target)}
-selected=k;text();markers()
+function select(k,pin=false){
+ first=false;
+ if(k==='inlet'&&!pin){start(1.28);return}
+ if(k==='save'&&(choice==='save'||automatic())){start(0);return}
+ pause();resetView();
+ t=steps[chapter].pose;
+ choice=choice===k||k==='both'||k==='all'?'':k;
+ if(k==='save')t=38;
+ const repeat=chapter===1||chapter===3;
+ if(repeat&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   tracing=true;playing=true;t=chapter===1?7.75:24.52;prev=performance.now();buttons();raf=requestAnimationFrame(tick)
+ }
+ render()
 }
-function markers(){
-dots.replaceChildren();if(playing)return;
-let occupied=[];
-for(const k of [...new Set([selected,...steps[i][8].split(' ')])]){
-if(!k||k==='water'&&t<9.7||k==='glucose'&&t>18.2)continue;
-let xy=M?M.point(k,t):fallback.coords[i][k];
-if(!xy)continue;let [x,y]=xy;
-if(x<.045||x>.955||y<.075||y>.925||occupied.some(([u,v])=>Math.hypot((x-u)*stage.clientWidth,(y-v)*stage.clientHeight)<33))continue;
-occupied.push(xy);
-let b=btn(dots,'',()=>inspect(k));b.dataset.part=k;b.className='dot'+(selected===k?' active':'');b.classList.toggle('left',x<.25);b.classList.toggle('right',x>.75);b.classList.toggle('low',y<.27);b.style.left=x*100+'%';b.style.top=y*100+'%';b.title=parts[k][+en];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',k===selected)
-}}
-function seek(x){
-t=Math.min(39.5,Math.max(0,x));let j=steps.findLastIndex(s=>t>=s[0]);
-let reset=!!selected;selected='';
-if(i!==j){i=j;chapter()}else if(reset)text();
-if(M)M.renderAt(t);else $('#still').src=fallback.images[i];
-slider.value=t;$('time').textContent='0:'+stamp(t)+' / 0:39.5';markers()
+function setStep(i){first=false;pause();resetView();choice='';t=steps[i].pose;render()}
+function showPins(){
+ const w=stageEl.clientWidth,h=stageEl.clientHeight;
+ const ready=chapter===0?t<6.35:chapter===1?t>=7.74&&t<13.4:chapter===2?t>15.3&&t<20.76:chapter===3?t>24.26&&t<29.9:t>35.18;
+ pins.hidden=!ready||dragged;
+ if(pins.hidden)return;
+ const boxes=[];
+ for(const b of pins.children){
+  const [x,y]=model.project(b.dataset.point),side=+b.dataset.side;
+  b.hidden=false;const half=b.offsetWidth/2,bh=b.offsetHeight;
+  const end=side>0&&x>w-176?h-46:h-6;
+  const stagger=chapter===2&&w<760&&b.dataset.point==="b";
+  const stem=Math.min(stagger?65:w<600?24:46,side>0?end-y-bh:y-bh-5);
+  const top=y+stem*side;
+  const center=top+bh*side/2;
+  b.hidden=stem<9||x-half<2||x+half>w-2||y<0||y>h||boxes.some(q=>Math.abs(q.x-x)<half+q.half+4&&Math.abs(center-q.center)<bh+3);
+  if(!b.hidden){boxes.push({x,center,half});b.style.left=x+'px';b.style.top=top+'px';b.style.setProperty('--stem',stem+'px')}
+ }
 }
-function controls(){
-play.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3l15 9-15 9z')+'"/></svg>';
-play.title=playing?L('暂停','Pause'):L('播放','Play');play.setAttribute('aria-label',play.title)}
-function pause(){playing=false;cancelAnimationFrame(raf);controls()}
-function loop(now){
-if(!playing)return;
-seek(t+Math.min(.25,(now-last)/1000));last=now;
-if(t>=39.5){pause();markers()}else raf=requestAnimationFrame(loop)}
-play.onclick=()=>{if(playing){pause();markers();return}
-resetView();if(t>=39.5||t===4.65)seek(0);
-selected='';text();playing=true;controls();dots.replaceChildren();last=performance.now();raf=requestAnimationFrame(loop)};
-$('#restart').onclick=()=>{pause();resetView();seek(0)};
-slider.oninput=()=>{pause();resetView();seek(+slider.value)};
-$('#close').onclick=()=>{selected='';text();markers()};
-$('#gl').onclick=e=>{if(moved||!M)return;let box=stage.getBoundingClientRect(),key=M.pick((e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height);
-if(key&&parts[key])inspect(i===1&&!['tongue','water'].includes(key)?'sensor':key);
-else {pause();selected='';text();markers()}};
+function render(){
+ chapter=steps.findLastIndex(s=>s.at<=t);
+ ui();
+ model.draw({t,tracing,stage:chapter,choice,az,el,zoom,en,saved:choice==='save'||automatic()});
+ showPins();
+ range.value=t;range.style.setProperty('--progress',(100*t/39)+'%');
+ $('time').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:39';
+}
+function tick(now){
+ if(!playing)return;
+ const stop=tracing?steps[chapter].pose:39;
+ t=Math.min(stop,t+Math.min(.5,(now-prev)*.001)*(tracing?1.76:1));prev=now;
+ render();
+ if(t>=stop){pause();return}
+ raf=requestAnimationFrame(tick)
+}
+function start(at){
+ first=false;pause();resetView();choice='';t=at;playing=true;prev=performance.now();buttons();render();raf=requestAnimationFrame(tick)
+}
+play.onclick=()=>playing?pause():start(t>=39?0:t);
+$('#restart').onclick=()=>start(0);
+range.oninput=()=>{first=false;pause();resetView();choice='';t=+range.value;render()};
+steps.slice(1).forEach(s=>{const n=document.createElement('i');n.style.left=(s.at/39*100)+'%';$('#cuts').append(n)});
 function language(){
-$('#orbit').hidden=!M;
-for (const [id,zh,label] of [['less','缩小','Zoom out'],['more','放大','Zoom in'],['home','恢复视角','Reset view']]) {
- const el=$('#'+id);el.title=L(zh,label);el.setAttribute('aria-label',el.title);
+ document.documentElement.lang=en?'en':'zh-CN';document.title=txt('糖序｜一滴唾液的旅程','Glyvia | Follow the sample');
+ $('header a').href=en?'../':'../?lang=zh';$('#language').textContent=txt('EN','中文');
+ $('nav').replaceChildren();steps.forEach((s,i)=>{
+  const b=button($('nav'),tr(s.name),()=>setStep(i));let no=document.createElement('span');no.textContent='0'+(i+1);b.prepend(no);
+ });
+ for(const [sel,c,e] of [['nav','动画章节','Chapters'],['#home','复位视角','Reset view'],['#wide','切换全屏','Toggle full screen'],['#minus','缩小','Zoom out'],['#plus','放大','Zoom in'],['#restart','从头播放','Restart'],['input','动画进度','Timeline'],['canvas','拖动或用方向键旋转','Drag or use arrow keys to rotate']])label($(sel),txt(c,e));
+ buttons();render()
 }
-if(!host) document.body.classList.add('standalone');
-
-document.documentElement.lang=en?'en':'zh-CN';$('#lang').textContent=en?'中文':'EN';
-$('h2').textContent=L('早期原型 · 口内传感器','Early prototype · Oral sensor');
-$('#hint').textContent=M?L('拖动旋转，点选部件查看原理。','Drag to rotate. Select a part to inspect it.'):L('分步图解 · 点选部件查看说明','Still view · Select a part to learn more.');
-$('#note').textContent=L('','');
-$('nav').replaceChildren();steps.forEach((s,j)=>{
-let b=btn($('nav'),s[2+Number(en)],()=>{pause();resetView();seek(s[1])});
-let num=document.createElement('span');num.className='num';num.textContent='0'+(j+1);b.prepend(num)});
-$('#restart').title=L('回到开头','Return to start');$('#restart').setAttribute('aria-label',$('#restart').title);
-slider.setAttribute('aria-label',L('演示进度','Timeline'));$('#close').setAttribute('aria-label',L('关闭说明','Close detail'));
-chapter();controls();markers()
+function expand(v){
+ wide=v;document.body.classList.toggle('big',v);
+ if(host)parent.postMessage({theater:v},location.origin)
 }
-$('#lang').onclick=()=>{if(host){let b=host.querySelector('[data-language="'+(en?'zh-CN':'en')+'"]');if(b){b.click();return}}
-en=!en;language()};
+$('#wide').onclick=async()=>{
+ if(document.fullscreenElement)return document.exitFullscreen();
+ if(wide)return expand(false);
+ try{await view.requestFullscreen()}catch{expand(true)}
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wide)expand(false);if(e.code==='Space'&&e.target===canvas){e.preventDefault();play.click()}});
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data==='exitTour')expand(false)});
+$('#language').onclick=()=>{en=!en;history.replaceState(null,'',en?'?lang=en':'?lang=zh');language()};
 if(host)new MutationObserver(()=>{en=host.lang==='en';language()}).observe(host,{attributes:true,attributeFilter:['lang']});
-function start(){
-if(!M){$('.bar').hidden=true;$('.bar').style.display='none';$('#gl').hidden=true;$('#still').hidden=false}
-language();seek(t);
-new ResizeObserver(()=>{M?.resize();M?.renderAt(t);markers()}).observe(stage);
-new ResizeObserver(()=>{if(host)parent.postMessage({glyviaHeight:Math.ceil($('main').getBoundingClientRect().height)},location.origin)}).observe($('main'));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();markers()}});
-new IntersectionObserver(([e])=>{if(!e.isIntersecting&&playing){pause();markers()}}).observe(stage)
+let dragged=false,drag=null,gap=0,pts=new Map();
+function inspect(){first=false;pause()}
+function size(f){inspect();zoom=Math.max(.67,Math.min(2.75,zoom*f));render()}
+$('#minus').onclick=()=>size(.82);$('#plus').onclick=()=>size(1/.82);
+$('#home').onclick=()=>{resetView();render()};
+function bind(){
+ canvas.onpointerdown=e=>{inspect();canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);dragged=false;drag=pts.size===1?[e.clientX,e.clientY,az,el]:null;gap=0};
+ canvas.onpointermove=e=>{
+  if(!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,e);
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)size(d/gap);gap=d;return}
+  if(!drag)return;
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+  if(Math.hypot(dx,dy)<4&&!dragged)return;
+  dragged=true;az=drag[2]-dx*.009;el=Math.max(-2.45,Math.min(1.35,drag[3]+dy*.009));render()
+ };
+ canvas.onpointercancel=canvas.onpointerup=e=>{pts.delete(e.pointerId);drag=null;dragged=false;showPins()};
+ canvas.ondblclick=$('#home').onclick;
+ canvas.onwheel=e=>{if(!e.ctrlKey&&!e.shiftKey)return;e.preventDefault();size(Math.exp(-.001*e.deltaY))};
+ canvas.onkeydown=e=>{if(e.key==='Home')$('#home').click();if(!e.key.startsWith('Arrow'))return;e.preventDefault();inspect();az+=e.key==='ArrowRight'?-.12:e.key==='ArrowLeft'?.12:0;el+=e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0;render()}
 }
-if(M)start();else{let script=document.createElement('script');script.src='fallback.js?v=orbit3';script.onload=start;document.body.append(script)}
+function init(){
+ bind();language();
+ new ResizeObserver(()=>{render()}).observe(stageEl);
+ new ResizeObserver(()=>{if(host&&!wide&&!document.fullscreenElement)parent.postMessage({glyviaHeight:Math.ceil($('main').getBoundingClientRect().height)},location.origin)}).observe($('main'));
+ new IntersectionObserver(([e])=>{
+   if(e.intersectionRatio>.5&&first&&!document.hidden){first=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start(0)}
+   if(!e.isIntersecting&&playing)pause()
+ },{threshold:[0,.5]}).observe(stageEl);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()})
+}
+try{model=window.buildStrip(canvas);if(model)init()}catch(err){console.warn(err);model=null}
+if(!model){let fresh=canvas.cloneNode();canvas.replaceWith(fresh);canvas=fresh;const s=document.createElement('script');s.src='fallback.js?v=strip1';s.onload=()=>{model=window.planarStrip(canvas);init()};document.body.appendChild(s)}
+})();
