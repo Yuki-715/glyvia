@@ -365,3 +365,25 @@ figure.large img{max-width:none}
 @media(max-width:370px){.actions{gap:12px;font-size:13px}.actions .cta{padding-inline:12px}.switches button{padding-inline:1.35vw}.tools button{width:34px;height:34px}.tabs button{font-size:14px}}
 @media(max-height:550px) and (orientation:landscape){.expanded .switches{margin-top:1px}.expanded .console{flex-direction:row;padding:5px 12px}.expanded .guide b{display:none}.expanded .rail{width:50%}.expanded .guide p{font-size:13px;min-height:0}}
 
+
+/* Hand-set, scalable English annotations share the original technical artwork. */
+.anatomy .english-plate, html:lang(zh) .anatomy img{display:block;width:100%}
+html:lang(zh) .anatomy .english-plate, html:lang(en) .anatomy img{display:none}
+figure .english-plate{margin:auto;width:100%;max-height:100%;flex:none;aspect-ratio:1998/1194}
+figure.large .english-plate{width:max(150%,1600px);max-height:none}
+#zoom:has(.english-plate){background:#fff;color:var(--pine)}
+#zoom figure img[hidden]{display:none}
+.anatomy .magnify{right:1.4%;top:23%;bottom:auto;left:auto}
+html:lang(en) .hero h1{font-size:min(4.04vw,77px);letter-spacing:-.055em;line-height:1.08}
+html:lang(en) .hero h1>*{white-space:nowrap}
+@media(max-width:760px){
+ html:lang(en) .hero h1{font-size:min(9.62vw,76px)}
+ .pin{font-size:clamp(10px,2.92vw,14px)}
+ .pin[data-part="0"]{left:11%!important}
+ .pin[data-part="3"]{left:89%!important}
+ .anatomy .magnify{top:36%;bottom:auto;right:auto;left:2%}
+}
+html:lang(zh) .hero h1{font-size:min(5.25vw,92px);letter-spacing:-.055em}
+html:lang(zh) .hero h1>*{white-space:nowrap}
+@media(max-width:1080px){html:lang(zh) .hero h1{font-size:5.85vw}}
+@media(max-width:760px){html:lang(zh) .hero h1{font-size:min(12.4vw,76px)}}

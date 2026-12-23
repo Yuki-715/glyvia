@@ -32,7 +32,7 @@ function setupLanguageSwitcher() {
   const text = [...document.querySelectorAll('[data-zh]')].map((element) => ({
     element, original: element.textContent, translation: element.dataset.zh,
   }));
-  const attributes = ['aria-label', 'alt', 'content', 'title'].flatMap((attribute) => {
+  const attributes = ['aria-label', 'alt', 'content', 'title', 'src'].flatMap((attribute) => {
     const key = attribute === 'aria-label' ? 'data-zh-label' : `data-zh-${attribute}`;
     return [...document.querySelectorAll(`[${key}]`)].map((element) => ({
       element, attribute, original: element.getAttribute(attribute), translation: element.getAttribute(key),
@@ -171,6 +171,10 @@ all('.magnify').forEach(btn => btn.onclick = () => {
   const source = btn.parentNode.parentNode.classList.contains('hero-image') ? one('.hero-image img') : btn.parentNode.querySelector('img');
   photo.classList.toggle('silhouette',btn.dataset.photo==='board');
   photo.classList.toggle('lines',btn.dataset.photo==='layout');
+  const anatomy=btn.dataset.photo==='strip' && document.documentElement.lang==='en';
+  canvas.querySelector('.english-plate')?.remove();
+  photo.hidden=anatomy;
+  if (anatomy) canvas.append(one('.anatomy .english-plate').cloneNode(true));
   photo.src = source.src;
   photo.alt = source.alt;
   modal.showModal();
