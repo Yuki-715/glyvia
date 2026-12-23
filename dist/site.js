@@ -38,7 +38,7 @@ function setupLanguageSwitcher() {
       element, attribute, original: element.getAttribute(attribute), translation: element.getAttribute(key),
     }));
   });
-  const sections = [...document.querySelectorAll('main > section, .gallery, #explore, #app, #alternatives, #validation, .plan, .questions')];
+  const sections = [...document.querySelectorAll('main > section, .gallery, #explore, #app, #alternatives, #validation, .plan, .questions, .passages>div, .purpose, .belief, #people, #impact')];
   const header = document.querySelector('.site-header');
   let current = 'en';
 
@@ -207,3 +207,54 @@ window.addEventListener('message',event=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&document.body.classList.contains('wideTour'))stripTour.contentWindow.postMessage('exitTour',location.origin)
 });
+
+// Two ways to inspect the same strip. Retain each view when switching.
+const modes=all('.modes button');
+function changeMode(i){
+  choose(modes,[one('#motion'),one('#flow')],i);
+  if(i===1)stripTour.contentWindow.postMessage('pauseTour',location.origin);
+  else setPlaying(false);
+}
+modes.forEach((button,i)=>button.addEventListener('click',()=>changeMode(i)));
+function route(){
+  if(location.hash==='#flow'||location.hash==='#pathways'){
+    changeMode(1);one('#original').scrollIntoView({block:'start'});
+  }else if(location.hash==='#original'||location.hash==='#motion')changeMode(0);
+}
+window.addEventListener('hashchange',route);
+all('a[href="#original"]').forEach(a=>a.addEventListener('click',()=>changeMode(0)));
+route();
+
+const morning=one('.morning'),scene=one('.landscape'),ticks=all('.days i'),count=one('.counter b');
+let framePending=false,day=1;
+function updateMorning(){
+  framePending=false;
+  const rect=morning.getBoundingClientRect(),picture=scene.getBoundingClientRect();
+  if(rect.bottom<0||rect.top>innerHeight)return;
+  const top=parseFloat(getComputedStyle(scene).top)||0;
+  const finalPassage=one('.passages>div:last-child').getBoundingClientRect();
+  // Finish the count as the final paragraph comes into reading position.
+  const travel=Math.max(1,Math.min(rect.height-picture.height,
+    finalPassage.top-rect.top-(innerWidth<=760?picture.height+65:0))); 
+  const fraction=Math.min(1,Math.max(0,(top-rect.top)/travel));
+  const next=1+Math.round(99*fraction);
+  if(next===day)return;
+  for(let i=Math.min(day,next);i<Math.max(day,next);i++)ticks[i].classList.toggle('lit',i<next);
+  day=next;count.textContent=day;
+  scene.style.setProperty('--east',(-40+48*fraction)+'px');
+  scene.style.setProperty('--rise',(116-156*fraction)+'px');
+}
+function scheduleMorning(){
+  if(!framePending){framePending=true;requestAnimationFrame(updateMorning)}
+}
+window.addEventListener('scroll',scheduleMorning,{passive:true});
+window.addEventListener('resize',scheduleMorning);
+new ResizeObserver(scheduleMorning).observe(morning);
+const enter=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+    const el=entry.target;enter.unobserve(el);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      el.animate([{opacity:.45,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:620,easing:'ease-out'});
+  }
+},{threshold:.14});
+all('.passages>div,.purpose>div,.meaning>div,.goals a').forEach(el=>enter.observe(el));

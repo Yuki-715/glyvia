@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>if(new URLSearchParams(location.search).get("lang")==="zh")document.documentElement.lang="zh-CN";</script>
-  <title data-zh="Glyvia 糖序｜手机直连式唾液检测系统">Glyvia | Saliva sensing on your phone</title>
-  <meta name="description" content="Glyvia explores saliva glucose sensing. Compare sampling methods, inspect the sensor and read the evidence behind our design." data-zh-content="糖序是一项唾液葡萄糖传感研究。比较三种采样方式，查看双通道试纸的设计、传感原理与验证计划。">
+  <title data-zh="Glyvia 糖序｜便携式唾液葡萄糖检测系统">Glyvia | Portable saliva glucose sensing</title>
+  <meta name="description" content="Explore Glyvia’s portable saliva glucose sensor, the disposable dual-channel strip, and the research behind our USB-C reader." data-zh-content="知糖有数，生活有序。了解糖序正在研发的便携式唾液葡萄糖检测系统、一次性双通道试纸和 USB-C 读出器。">
   <meta name="theme-color" content="#faf9f4">
-  <meta property="og:title" content="Glyvia | A study of glucose in saliva">
+  <meta property="og:title" content="Glyvia | Know Your Glucose. Keep Your Rhythm.">
   <meta property="og:description" content="How Glyvia is designing a saliva glucose sensor and studying its relationship to blood glucose.">
   <meta property="og:image" content="https://glyvia.us/assets/reader.webp">
   <meta property="og:url" content="https://glyvia.us/">
   <link rel="icon" href="assets/favicon-32.png?v=mint3" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=mint3">
-  <link rel="stylesheet" href="style.css?v=strip-1">
+  <link rel="stylesheet" href="style.css?v=morning2">
+  <link rel="stylesheet" href="rhythm.css?v=morning2">
 </head>
 <body>
 <a class="skip" href="#main" data-zh="跳到主要内容">Skip to content</a>
@@ -24,7 +25,7 @@
       <a href="#problem" data-zh="问题">Problem</a>
       <a href="#product" data-zh="产品设计">Product</a>
       <a href="#original"><span data-zh="原理动画">Animation</span></a><a href="#science" data-zh="科学原理">Science</a>
-      <a href="#validation" data-zh="验证计划">Validation</a><a href="#team" data-zh="团队">Team</a>
+      <a href="#validation" data-zh="验证计划">Validation</a><a href="#team" data-zh="关于我们">About us</a>
     </nav>
     <div class="right">
   <div class="language" role="group" aria-label="Language" data-zh-label="语言" hidden>
@@ -45,8 +46,10 @@
     <img width="1672" height="941" src="assets/hero.webp" fetchpriority="high" alt="Champagne Glyvia reader with a USB-C plug and transparent strip" data-zh-alt="香槟金糖序读出器，一端为 USB-C 接头，另一端插入透明试纸">
     
   </a>
-  <div class="lead"><h1><span  data-zh="测血糖，">Check blood sugar</span> <em  data-zh="能不扎手指吗？">without a finger prick?</em></h1>
-<p data-zh="把糖序接上手机，用采集棒轻取唾液，测完就能收进口袋。无需采血，也不用一直戴着贴片。我们正在研究唾液中的葡萄糖能否反映血糖变化。">Plug Glyvia into your phone, take a saliva sample with a swab, then slip the reader back into your pocket. No blood draw or wearable patch. We’re studying how changes in saliva glucose track changes in blood sugar.</p>
+  <div class="lead">
+<p class="eyebrow" data-zh="糖序 · 便携式唾液葡萄糖检测系统">Glyvia · Portable saliva glucose sensor</p>
+<h1><span  data-zh="知糖有数，">Know Your Glucose.</span> <em  data-zh="生活有序。">Keep Your Rhythm.</em></h1>
+<p  data-zh="糖序正在研发一款直连手机的便携式读出器。用采集棒轻取唾液，无需扎手指，也不用持续佩戴贴片。唾液中的葡萄糖能否反映血糖变化，仍需验证。">We’re developing a pocket-sized reader that connects to your phone to measure glucose in saliva. A simple swab takes the sample, with no finger prick or wearable patch. We’re studying how glucose in saliva relates to blood sugar.</p>
 <div class="actions"><a href="#explore" class="cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg><span data-zh="体验三维模型">Explore in 3D</span></a><a class="playlink" href="#original"><i aria-hidden="true">▶</i><span data-zh="原理动画">How it works</span></a></div>
   </div>
 </section>
@@ -129,14 +132,13 @@
 </section>
 
 <section id="original" class="wrap">
-<div class="history"><h2 data-zh="跟着一滴唾液，走进试纸">Follow a drop through the strip</h2><p data-zh="同一份样本在试纸里分成两路。拖动模型换个角度，点选电极，或切换光源，看看每一路信号从哪里来。">One sample takes two paths. Rotate the strip, select an electrode or switch the light source to see how the reader collects each signal.</p></div>
-<iframe title="Inside the Glyvia strip" data-zh-title="糖序双通道试纸互动演示" src="explore/?v=strip1" loading="lazy" allowfullscreen></iframe>
-</section>
-<section id="science" class="section wrap">
 
-<h2  data-zh="唾液进入试纸后，发生了什么？">What happens inside the strip?</h2>
-
-<details id="flow"><summary><span data-zh="分步查看两路信号">Follow both signal paths</span></summary><div class="tour" id="pathways" data-stage="0">
+<div class="history"><h2  data-zh="跟着一滴唾液，走进试纸">Follow a drop through the strip</h2><div class="modes" role="group" aria-label="Viewing mode" data-zh-label="查看方式">
+<button aria-pressed="true" aria-controls="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg><span  data-zh="3D 互动动画">3D animation</span></button>
+<button aria-pressed="false" aria-controls="flow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l5-6h5M7 12l5 6h5"/><circle cx="19.5" cy="6" r="2.4"/><circle cx="19.5" cy="18" r="2.4"/></svg><span  data-zh="分步查看两路信号">Signal paths, step by step</span></button>
+</div></div>
+<div id="motion"><iframe title="Inside the Glyvia strip" data-zh-title="糖序双通道试纸互动演示" src="explore/?v=morning2" loading="lazy" allowfullscreen></iframe></div>
+<div id="flow" hidden><div class="tour" id="pathways" data-stage="0">
 <div class="toolbar"><button class="play"><i aria-hidden="true">▶</i><span  data-zh="播放动画">Play animation</span><span hidden data-zh="暂停">Pause</span></button></div>
 <div class="schematic">
 <svg viewBox="0 0 920 310" aria-hidden="true" class="diagram" xmlns="http://www.w3.org/2000/svg">
@@ -181,12 +183,15 @@
 <div class="stage" aria-live="polite">
 <article><div><small>01 / 04</small><h3  data-zh="唾液从一个入口分流">One inlet, two paths</h3></div><p  data-zh="采集棒轻触左端吸样口，唾液在分叉处分流。一路进入电化学腔，另一路沿旁路流向光学腔，两个腔室接收的是同一份样本。">The swab touches the inlet on the left. One channel leads to the electrodes. A bypass carries part of the same sample to the optical chamber.</p></article><article hidden><div><small>02 / 04</small><h3  data-zh="把检测电流和背景电流放在一起看">Two working electrodes, side by side</h3></div><p  data-zh="读出器分别采集检测电极 WE_A 和空白电极 WE_B 的电流。比较两者，可以研究背景信号对读数的影响。参比电极提供电位基准，对电极形成电流回路。">The reader compares current from the sensing electrode (WE_A) with a blank (WE_B). The reference electrode provides a stable potential and the counter electrode completes the circuit.</p></article><article hidden><div><small>03 / 04</small><h3  data-zh="光穿过样本，再反射回来">Light makes a return trip</h3></div><p  data-zh="405 nm 和 660 nm 两束光从下方穿过透明底膜和唾液层。顶部的白色漫反射层把部分光反射回来，试纸下方的 AS7341 传感器记录返回的光强。">Light at 405 and 660 nm passes through the transparent base and saliva. A white layer scatters light back toward the AS7341 sensor below the strip. The reader records the reflected intensities.</p></article><article hidden><div><small>04 / 04</small><h3  data-zh="把两路信号归到同一次采样">Two signals for one sample</h3></div><p  data-zh="六枚干触点连接试纸和读出器，光学传感器则装在读出器内。按设计，读出器将这次采样的电流与反射光强配对，通过 USB-C 传给手机。">Six dry contacts connect the strip to the reader. The optical sensor sits on the reader side. The design pairs current and reflected light in a single record sent to the phone over USB-C.</p></article>
 <div class="arrows"><button class="prev" aria-label="Previous step" data-zh-label="上一步">←</button><button class="next" aria-label="Next step" data-zh-label="下一步">→</button></div>
-</div></div>
-</details><div class="gallery">
+</div></div></div>
+</section>
+<section id="science" class="section wrap">
+<h2  data-zh="试纸与读出器的设计细节">Inside the strip and reader</h2>
+<div class="gallery">
 <div class="info">
 
 <div class="tabs"><button data-plate="0" aria-pressed="true"><span  data-zh="试纸结构">Strip anatomy</span></button><button data-plate="1" aria-pressed="false"><span  data-zh="流道布线">Flow paths</span></button><button data-plate="2" aria-pressed="false"><span  data-zh="读出器主板">Circuit board</span></button></div>
-<div aria-live="polite"><article><h4  data-zh="四电极与反射式光学腔">Four electrodes and a reflective optical chamber</h4><p  data-zh="剖面图中，光源和接收器都位于透明底膜下方。接收器两侧各有一片遮光板，减少光源直射带来的干扰。">The cross section shows how the LEDs and detector sit below the transparent film. The opaque dividers separate the detector from the two light sources.</p></article><article hidden><h4  data-zh="36 × 6 mm PET 试纸">36 × 6 mm PET strip</h4><p  data-zh="从右侧入口沿旁路向左，就能找到光学腔。左端的六个触点分别连接两个工作电极、对电极、参比电极和试纸在位检测回路。">Trace the sample from the right-hand inlet along the bypass to the optical chamber. Six contacts sit at the dry end on the left.</p></article><article hidden><h4  data-zh="USB-C 读出器内部">Inside the USB-C reader</h4><p  data-zh="主板右侧是试纸接口，左端是 USB-C 接头。读出器将传感电路和手机连在一起，手机上就能看到采样进度。">The strip connector is on the right. The board brings the sensing circuits and the USB-C connection together so the phone can display each step.</p></article></div></div>
+<div aria-live="polite"><article><h4  data-zh="怎样减少杂散光的干扰？">How do we keep stray light out?</h4><p  data-zh="剖面图中，光源和接收器都位于透明底膜下方。接收器两侧各有一片遮光板，减少光源直射带来的干扰。">The cross section shows how the LEDs and detector sit below the transparent film. The opaque dividers separate the detector from the two light sources.</p></article><article hidden><h4  data-zh="36 × 6 mm 试纸上的干湿分区">Wet and dry zones on a 36 × 6 mm strip</h4><p  data-zh="在这张 PET 试纸布线图上，唾液从右侧进入。隔离带把流道和左端的六枚干触点分开。四枚连接电极，另两枚用于判断试纸是否插到位。">In this drawing, saliva enters the PET strip on the right. A barrier separates the channels from six dry contacts on the left. Four connect to the electrodes. The other two let the reader check that the strip is seated.</p></article><article hidden><h4  data-zh="哪些部件可以重复使用？">Which parts can be reused?</h4><p  data-zh="一次性试纸承载与样本直接接触的流道和电极。光源、光学传感器和信号处理电路留在读出器里。主板右侧连接试纸，左端通过 USB-C 连接手机。">The disposable strip carries the channels and electrodes that touch saliva. The LEDs, optical sensor and processing circuits stay in the reader. The board connects to the strip on the right and the phone on the left.</p></article></div></div>
 <div><div class="plate anatomy"><img loading="lazy" src="assets/strip.webp" alt="Four electrodes and a reflective optical chamber" data-zh-alt="四电极与反射式光学腔"><svg xmlns="http://www.w3.org/2000/svg" class="english-plate" viewBox="0 0 1998 1194" role="img" aria-label="Saliva strip with six dry contacts, a capillary bypass, four electrodes and a reflective optical chamber">
   <image href="assets/strip.webp" width="1998" height="1194"/>
   <g fill="#fff">
@@ -241,7 +246,89 @@
 </div>
 <div class="questions">
 <details open><summary><small>01</small><span  data-zh="同一份样本，重复读数有多接近？">Can we repeat the reading?</span></summary><p  data-zh="我们计划将同一份样本分给多张试纸，分别比较电流和反射光强的波动，了解更换试纸本身会带来多少差异。">We plan to compare results from several strips using the same sample. We’ll look at the spread of the electrical and optical readings separately.</p></details><details><summary><small>02</small><span  data-zh="两路信号各自能提供什么信息？">What does each channel add?</span></summary><p  data-zh="我们计划用实验室测得的唾液葡萄糖浓度作参照，分别评估两路信号，再用新的样本检查合并两路后误差是否减小。结果将决定每一路的具体用途。">We’ll compare each signal with a laboratory measurement of salivary glucose, then test whether combining them reduces error on new samples. This will guide the role of each channel.</p></details><details><summary><small>03</small><span  data-zh="同一个人的唾液和血糖会同步变化吗？">Do changes line up over time?</span></summary><p  data-zh="配对研究将比较同一人在多天、同一时刻采集的唾液和血糖数据，观察两者的变化方向是否一致，有没有时间差。">In a paired study, we would compare saliva and blood readings taken at matching times on multiple days, looking for consistent direction and any delay within each person.</p></details>
-</div></div></section><section id="team" class="section wrap" aria-labelledby="team-title">
+</div></div></section>
+<section id="team" aria-labelledby="morning-title">
+<div class="dawn"><div class="wrap">
+<div class="storyNav"><p class="eyebrow" data-zh="我们的故事">Our story</p><div><a href="#people" data-zh="团队成员">Meet the team</a><a href="#impact" data-zh="社会价值">Our impact</a></div></div>
+<div class="morning">
+<div class="landscape" aria-hidden="true"><svg viewBox="0 0 700 580" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="outside" x2=".24" y2="1"><stop stop-color="#93b9b2"/><stop offset=".5" stop-color="#f8ddb5"/><stop offset=".85" stop-color="#f2b872"/></linearGradient>
+ <linearGradient id="porcelain"><stop stop-color="#42605a"/><stop offset=".07" stop-color="#618078"/><stop offset=".24" stop-color="#89a49a"/><stop offset=".67" stop-color="#e1d6bb"/><stop offset=".92" stop-color="#ffeecf"/><stop offset="1" stop-color="#e9c28d"/></linearGradient>
+ <linearGradient id="cedar" x2="1" y2=".14"><stop stop-color="#516b61"/><stop offset=".46" stop-color="#a79570"/><stop offset="1" stop-color="#f8cf93"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fffbe4"/><stop offset=".37" stop-color="#ffebad" stop-opacity=".75"/><stop offset="1" stop-color="#ffdfac" stop-opacity="0"/></radialGradient>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#fff9de" stop-opacity="0"/><stop offset="1" stop-color="#fff9de"/></linearGradient>
+ <filter id="haze"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="fiber"><feTurbulence baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#outside)" d="M0 0H700V580H0Z"/>
+<g class="sunrise">
+ <circle cx="494" cy="163" r="305" fill="url(#halo)"/><circle cx="494" cy="163" r="62" fill="#fffbda"/>
+</g>
+<path d="M0 280Q40 275 95 289T273 278T420 263Q508 288 572 251T716 224V449H0" fill="#cba785" opacity=".58"/>
+<path d="M0 268Q120 240 240 304T463 314T730 258V410H0" fill="#5f8076" opacity=".42"/>
+<path d="M0 258Q120 306 184 314T395 351Q539 325 714 300V431H0" fill="#54736c" opacity=".73"/>
+<path d="M0 305Q86 321 154 352T382 372T707 328V421H0" fill="#315a53"/>
+<path d="M30 0H58V404H30ZM60 0H63V404H60ZM620 0H640V404H620ZM643 0H646V404H643Z" fill="#254740"/>
+<path d="M0 383H700V407H0Z" fill="#253e34"/><path d="M0 380H700V385H0Z" fill="#e7cb92"/>
+<path d="M0 407H700V580H0Z" fill="url(#cedar)"/>
+<path d="M221 580 528 407H655L420 580Z" fill="#fff1cc" opacity=".37"/>
+<path d="M0 407H120L0 499ZM700 409V580H523Z" fill="#374f46" opacity=".73"/>
+<path d="M0 497 262 444 468 466 137 580H0" fill="#1a352d" opacity=".54" filter="url(#haze)"/>
+<ellipse cx="333" cy="461" rx="150" ry="22" fill="#355146"/>
+<path d="M173 450Q182 491 338 490T493 450" fill="url(#porcelain)"/>
+<ellipse cx="333" cy="450" rx="160" ry="24" fill="#ffeac3"/>
+<ellipse cx="328" cy="452" rx="121" ry="16" fill="#997752"/>
+<path d="M410 347C496 303 508 417 414 424" stroke="#bf995d" stroke-width="18" fill="none"/>
+<path d="M416 341C496 303 512 405 416 417" stroke="#ffe8b8" stroke-width="12" fill="none"/>
+<path d="M220 308Q224 438 283 454Q327 465 369 454Q423 447 435 308Z" fill="url(#porcelain)"/>
+<ellipse cx="327.5" cy="308" rx="107.5" ry="15" fill="#fce5bd"/>
+<ellipse cx="327.5" cy="308" rx="103" ry="12" fill="#986a40"/>
+<ellipse cx="325" cy="311" rx="97" ry="9" fill="#482f24"/>
+<path d="M236 314Q280 322 340 317T397 314" fill="none" stroke="#cf9f61" stroke-width="2"/>
+<g fill="none" stroke="url(#air)" stroke-width="4" stroke-linecap="round" opacity=".73" class="steam">
+<path d="M306 291C260 263 349 242 279 181M339 280C378 243 297 242 335 190"/>
+</g>
+<path d="M0 164Q98 216 152 410M0 216Q130 244 169 420" stroke="#264b3e" stroke-width="4" fill="none"/>
+<path fill="#1e473c" d="M0 99Q91 138 70 213Q3 195 0 99M0 215Q62 210 92 280Q20 280 0 215M97 259Q76 183 139 144Q147 223 97 259M134 339Q33 344 0 292Q70 275 134 339M140 344Q124 273 206 240Q187 326 140 344"/>
+<rect width="700" height="580" filter="url(#fiber)" opacity=".085" style="mix-blend-mode:multiply"/>
+</svg>
+
+<div class="counter"><span  data-zh="第">Day</span> <b>1</b> <span  data-zh="天"></span></div>
+<div class="days"><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="passages">
+<div><h2 id="morning-title" data-zh="第一百个早晨">The Hundredth Morning</h2>
+<p  data-zh="设计糖序时，我们想到的是第一百个早晨。">When we designed Glyvia, we thought about the hundredth morning.</p>
+<p  data-zh="第一天，早餐还在桌上。你拆开试纸包装，拿起采血笔，在指尖停了一下。">On the first morning, breakfast is on the table. You unwrap a test strip, pick up the lancet and pause, just for a moment.</p>
+</div>
+<div><h3  data-zh="明天早上呢？">And tomorrow?</h3>
+<p  data-zh="有时你有空慢慢吃完早餐。有时，出门前只剩五分钟。每天早上，都得为同一套动作留出时间。">Some mornings there’s time to linger over breakfast. On others, you have five minutes to get out the door. The same steps have to fit into both.</p>
+<p  data-zh="今天看似微不足道的一点不便，在日复一日的重复中，也可能成为沉重的负担。">Something that feels like a small inconvenience today can become a real burden when repeated day after day.</p>
+</div>
+<div><h3  data-zh="到了第一百天">By the hundredth morning</h3>
+<p  data-zh="我们希望，那一刻你想的是今天吃什么。">We hope the question on your mind is what to have for breakfast.</p>
+<p  data-zh="所以，我们从每天都要重复的动作改起。用采集棒取唾液，让手边的手机显示采样进度。收起读出器，继续吃早饭。">That’s why we started with the steps you repeat. Take a saliva sample with a swab. Follow the prompts on the phone you already have. Put the reader away and get back to breakfast.</p>
+</div>
+</div></div></div></div>
+<div class="wrap purpose">
+<div><p class="eyebrow" data-zh="我们的使命">Our mission</p><p  data-zh="让血糖监测自然地融入日常生活，帮助人们更好地了解自己的身体，并在此基础上作出更明智的健康选择。">To make glucose monitoring a natural part of everyday life, empowering people to understand their bodies and make informed choices about their health.</p></div>
+<div><p class="eyebrow" data-zh="设计理念">Our design philosophy</p><p  data-zh="我们相信，简便易用是人们长期坚持血糖监测的关键。">We believe ease of use is essential to long-term glucose monitoring.</p></div>
+</div>
+<div class="belief"><div class="wrap">
+<div class="meaning">
+<h2  data-zh="糖序，名字里的两层意思">The meaning behind our slogan</h2>
+<div><h3  data-zh="知糖有数。">Know Your Glucose.</h3><p  data-zh="「糖」是我们希望人们了解的身体信号。知道自己的葡萄糖如何变化，才有依据判断哪些日常选择适合自己。">Knowing how your glucose changes can help you make decisions about meals and activity based on your own experience.</p></div>
+<div><h3  data-zh="生活有序。">Keep Your Rhythm.</h3><p  data-zh="「序」是我们希望人们保有的生活节奏。身体有自己的生理节律，工作、上课和运动也各有安排。我们希望检测能配合这两种节奏。">Your body has its own biological rhythms. Your days have a rhythm too, shaped by work, classes and exercise. We want glucose monitoring to fit both.</p></div>
+</div>
+<div class="principles"><p class="eyebrow" data-zh="我们的价值观">Our values</p>
+<dl><dt  data-zh="认知">Awareness</dt><dd  data-zh="在手机里把采样时间和进餐、运动记录放在一起，帮助人们理解葡萄糖变化的背景。">Pairing each sample with notes about meals or exercise gives context to changes in glucose.</dd>
+<dt  data-zh="简约">Simplicity</dt><dd  data-zh="用采集棒取唾液，把口袋里的读出器接上手机。采样提示和记录共用一块屏幕。">Collect saliva with a swab and plug the reader into your phone. One screen guides you through sampling and keeps your records.</dd>
+<dt  data-zh="自主">Autonomy</dt><dd  data-zh="在家吃早餐，或是运动后回到更衣室，使用者可以按需取样，结束后收起设备。">People can choose when and where to take a sample, from breakfast at home to the end of a workout, then put the reader away.</dd></dl></div>
+</div></div>
+<section class="section wrap" id="people" aria-labelledby="team-title">
+<p class="eyebrow" data-zh="团队成员">Meet the team</p>
+
   
   <h2 id="team-title" data-zh="团队从一则帖子开始">How we met</h2>
   <p class="intro" data-zh="一次生物技术企业参访，让我们的队长第一次认真想，天天扎手指是什么感受？她在校园论坛发帖，寻找愿意一起研究唾液检测的伙伴。来自成都三所学校的我们，就这样组成了糖序团队。">On a visit to a biotech company, our team lead started thinking about what it feels like to prick a finger every day. She posted on a school forum asking who wanted to explore saliva testing. That’s how five of us from three schools in Chengdu came together.</p>
@@ -285,6 +372,19 @@
   </div>
 </section>
 
+<section class="tinted section" id="impact"><div class="wrap">
+<p class="eyebrow" data-zh="社会价值">Our impact</p>
+<h2  data-zh="我们的研究与联合国可持续发展目标">Our work and the Sustainable Development Goals</h2>
+<div class="goals">
+<a href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noopener noreferrer">
+ <img width="160" height="160" loading="lazy" src="assets/sdg-3.svg" data-zh-src="assets/sdg-3-zh.svg" alt="SDG 3">
+ <div><span>SDG 3 · <span  data-zh="具体目标">Target</span> 3.4 ↗</span><h3  data-zh="良好健康与福祉">Good Health and Well-being</h3><p  data-zh="糖序希望通过唾液取样，减轻反复采血和持续佩戴带来的负担，让更多人愿意主动关注健康，为非传染性疾病的长期预防与管理提供支持。">By reducing the physical and practical barriers to glucose monitoring, Glyvia aims to encourage proactive health management and support the long-term prevention and management of non-communicable diseases.</p></div></a>
+<a href="https://sdgs.un.org/goals/goal9" target="_blank" rel="noopener noreferrer">
+ <img width="160" height="160" loading="lazy" src="assets/sdg-9.svg" data-zh-src="assets/sdg-9-zh.svg" alt="SDG 9">
+ <div><span>SDG 9 · <span  data-zh="具体目标">Target</span> 9.5 ↗</span><h3  data-zh="产业、创新和基础设施">Industry, Innovation and Infrastructure</h3><p  data-zh="从一次性双通道试纸到手机直连读出器，我们研究如何将生物传感技术做成日常易用的健康工具。下一步将检验两路信号的重复性，以及它们与唾液葡萄糖浓度的关系。">Glyvia explores how biosensing research can become a practical tool for everyday use. Our next step is to test how repeatable the two signals are and how each relates to glucose in saliva.</p></div></a>
+</div>
+<div class="un-note"><a href="https://www.un.org/sustainabledevelopment" rel="noopener noreferrer" target="_blank" data-zh="联合国可持续发展目标 ↗">UN Sustainable Development Goals ↗</a><p  data-zh="本网站内容未经联合国核准，不代表联合国、联合国官员或会员国的观点。">This publication has not been approved by the United Nations and does not reflect the views of the UN, its officials or Member States.</p></div>
+</div></section></section>
 <dialog id="zoom" aria-label="Image viewer" data-zh-label="查看大图"><div><button class="scale" data-zh="放大">Zoom in</button><button class="scale" data-zh="适应窗口" hidden>Fit image</button><button class="close" aria-label="Close" data-zh-label="关闭">×</button></div><figure tabindex="0"><img alt=""></figure></dialog></main>
 <footer class="site-footer">
   <div class="wrap">
@@ -294,6 +394,6 @@
   <p class="copy">© 2026 Glyvia · glyvia.us</p>
   </div>
 </footer>
-<script src="site.js?v=strip-1" defer></script>
-<script src="assets/three.js" defer></script><script src="reader.js?v=strip-1" defer></script></body>
+<script src="site.js?v=morning2" defer></script>
+<script src="assets/three.js" defer></script><script src="reader.js?v=morning2" defer></script></body>
 </html>

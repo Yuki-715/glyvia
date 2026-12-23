@@ -11,7 +11,7 @@ window.buildStrip=(canvas)=>{
  const pi=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z),sat=x=>Math.min(1,Math.max(0,x));
  const smooth=x=>(x=sat(x),x*x*(3-2*x)),ramp=(t,a,b)=>smooth((t-a)/(b-a));
  function group(p=scene){const o=new T.Group();p.add(o);return o}
- const strip=group(),base=group(strip),electro=group(strip),opt=group(strip),wand=group(strip),reader=group(strip),phone=group(reader);
+ const strip=group(),base=group(strip),electro=group(strip),opt=group(strip),wand=group(strip),reader=group(),phone=group(reader);
  function mesh(p,g,m,x=0,y=0,z=0){const o=new T.Mesh(g,m);p.add(o);o.position.set(x,y,z);return o}
  function plate(p,m,w,d,h,r,x,y,z,b=.03){
    const a=w*.5,c=d*.5,s=new T.Shape();
@@ -155,8 +155,18 @@ window.buildStrip=(canvas)=>{
    return {light,line,air,path,front,flash,scatter}
  });
  // The transparent assembly becomes a phone-connected reader in the final wide view.
- plate(reader,gold,54,20.5,7.5,4.75,29,-.4,0,.68);
- plate(reader,graphite,54.96,21.45,.16,5.2,29,.32,0);
+ // A split shell surrounds a recessed, open-ended slot along X.
+ plate(reader,gold,54,20.5,3.47,4.75,29,-2.56,0,.43);
+ plate(reader,gold,54,20.5,2.08,4.75,29,2.42,0,.39);
+ plate(reader,graphite,39,20.71,1.72,4.2,37.5,.27,0,.18);
+ for(const side of [-1,1]){
+   plate(reader,gold,24,6.92,1.73,2.92,14.19,.29,side*7.18,.18);
+   plate(reader,graphite,23.96,6.98,.13,2.9,14.17,.29,side*7.18,.23);
+   plate(reader,graphite,19,.52,1.91,.23,11.59,.28,side*3.53,.08)
+ }
+ plate(reader,graphite,19.1,6.91,.14,.44,11.42,1.06,0,.036);
+ plate(reader,graphite,19.1,6.91,.14,.44,11.42,-.45,0,.036);
+ plate(reader,graphite,1.3,7,1.6,.31,19.25,.28,0);
  plate(reader,edge,53,19.8,.3,4.8,29,3.75,0,.18);
  plate(reader,pearl,52,18.7,.23,4.6,29,4.12,0,.12);
  plate(reader,green,1,7,.08,.48,11,4.39,0);
@@ -189,17 +199,17 @@ window.buildStrip=(canvas)=>{
  function project(key){
    const v=V(...refs[key]).project(camera);return [(v.x+1)*W*.5,(1-v.y)*H*.5]
  }
- function draw({t,tracing,stage,choice,az,el,zoom,en,saved}){
+ function draw({t,stage,choice,az,el,zoom,en,saved}){
    const w=canvas.clientWidth,h=canvas.clientHeight;if(w<2||h<2)return;
    if(w!==W||h!==H){W=w;H=h;renderer.setPixelRatio(Math.min(1.75,devicePixelRatio||1));renderer.setSize(w,h,false)}
    const at=(a,b)=>ramp(t,a,b),pulse=.5+.5*Math.sin(t*5);
-   const near=at(1.1,3.6)-at(5.45,8.1),ec=at(12.6,15.55)-at(20.3,22.16),optic=at(22.06,24.5)-at(29.4,31.75),end=at(31.4,35.6);
+   const near=at(1.1,3.6)-at(5.45,8.1),ec=at(12.6,15.55)-at(20.3,22.16),optic=at(22.06,24.5)-at(29.4,31.75),end=at(34.56,36.12), fit=at(31.62,32.48)-end;
    const aspect=w/h;
-   let aimX= -14*near-4*ec+7.35*optic+73*end;
-   let angle=.86+.19*near+.19*ec-.77*optic+.42*end+el;
-   const yaw=.21-.09*near-.34*ec-.31*optic-.19*end+az;
-   const size=43-33*near-32.7*ec-32.9*optic+166*end;
-   const minHeight=16-7.5*near-7.4*ec-8.35*optic+63*end;
+   let aimX= -14*near-4*ec+7.35*optic+73*end-4.8*fit;
+   let angle=.86+.19*near+.19*ec-.77*optic+.42*end-.51*fit+el;
+   const yaw=.21-.09*near-.34*ec-.31*optic-.19*end-.69*fit+az;
+   const size=43-33*near-32.7*ec-32.9*optic+166*end+24*fit;
+   const minHeight=16-7.5*near-7.4*ec-8.35*optic+63*end+8*fit;
    const width=Math.max(size,minHeight*aspect)/zoom;
    const target=V(aimX,-.27-.55*optic+.44*near,0);angle=Math.max(-1.48,Math.min(1.551,angle));
    camera.left=-width/2;camera.right=width/2;camera.top=width/aspect/2;camera.bottom=-camera.top;camera.updateProjectionMatrix();
@@ -214,7 +224,8 @@ window.buildStrip=(canvas)=>{
    drop.scale.setScalar(.47+.38*at(1.9,4.26)-.84*at(5.1,7.5));
    drop.scale.y*=1.16-.68*at(4,6);
    reservoir.scale.setScalar(.001+.999*at(4,5.95));
-   const fills=[at(5.35,7.6),at(7.45,10.18),at(7.45,12.62)];
+   const inspectPath=stage===1&&!!choice;
+   const fills=inspectPath?[1,1,1]:[at(5.35,7.6),at(7.45,10.18),at(7.45,12.62)];
    streams.forEach(({liquid,head,dots,path},i)=>{
     const show=!(stage===1&&((choice==='ec'&&i===2)||(choice==='op'&&i===1))),f=show?fills[i]:0;
     liquid.geometry.setDrawRange(0,Math.floor(f*100)*60);
@@ -223,7 +234,7 @@ window.buildStrip=(canvas)=>{
       o.visible=q<f&&stage===1;o.position.copy(path.getPoint(q));o.position.y=.624})
    });
    bath.visible=fills[1]>.55&&!(stage===1&&choice==='op');pool.visible=fills[2]>.67&&!(stage===1&&choice==='ec');
-   bath.scale.x=Math.max(.04,at(9.11,10.8));pool.scale.x=Math.max(.04,at(11,13));
+   bath.scale.x=inspectPath?1:Math.max(.04,at(9.11,10.8));pool.scale.x=inspectPath?1:Math.max(.04,at(11,13));
    pool.position.x=-(1-pool.scale.x)*2.55;bath.position.x=-(1-bath.scale.x)*2.65;
    terminals.forEach((o,i)=>{
     const f=['a','b','re','ce'][i];
@@ -232,21 +243,26 @@ window.buildStrip=(canvas)=>{
     const count=lit?Math.floor(38+28*((t*.6)%1)):0;
     geo.setDrawRange(0,count*60)
    });
-   module.visible=(t>21.6&&t<32.2);
+   module.visible=(t>21.6&&t<31.61);
    // Light and chip are in the reader. The plate is cut away to expose the optical cell.
-   base.visible=optic<.88;roof.visible=t>20.6&&t<32.3;
+   base.visible=optic<.88;roof.visible=t>20.6&&t<31.61;
    electro.visible=optic<.88;
    beams.forEach(({light,line,air,front,flash,scatter,path},i)=>{
     let on=stage===3&&(!choice||choice==='film'||choice==='chip'||choice==='both'||choice===(i?'red':'violet'));
     light.visible=on;
-    const f=tracing?at(24.52,27.43):choice?1:at(23.3+i*1.45,25.32+i*1.45);
+    const f=choice?1:at(23.3+i*1.45,25.32+i*1.45);
     line.geometry.setDrawRange(0,Math.floor(f*100)*60);air.geometry.setDrawRange(0,Math.floor(f*100)*60);
-    front.visible=f>.01;front.position.copy(path.getPoint(f<1?f:tracing?1:(t*.68)%1));
+    front.visible=f>.01;front.position.copy(path.getPoint(f<1?f:(t*.68)%1));
     flash.material.opacity=f*(.78+.16*pulse);scatter.material.opacity=f>.49?.58:0
    });
-   sensor.material.opacity=stage===3&&t>(tracing?27.3:24.45)?.48+.31*pulse:0;
-   reader.visible=t>=32;reader.position.y=-32*(1-at(32,34.1));paint(en,saved);
-   pulses.forEach(({g,path,head},i)=>{g.visible=stage===4&&t>=33.8&&!saved;head.position.copy(path.getPoint((t*.75+i*.19)%1))});
+   sensor.material.opacity=stage===3&&(choice||t>24.45)?.48+.31*pulse:0;
+   // The assembly replay uses only axial motion. Contacts seat at the back of the slot.
+   const align=at(31.62,32.48),insert=at(32.66,34.82);
+   strip.position.x=-20.8*align*(1-insert);
+   reader.visible=t>=31.62;
+   reader.position.x=21*(1-align);
+   paint(en,saved);
+   pulses.forEach(({g,path,head},i)=>{g.visible=stage===4&&t>=35.12&&!saved;head.position.copy(path.getPoint((t*.75+i*.19)%1))});
    renderer.render(scene,camera)
  }
  return {draw,project,three:true}
