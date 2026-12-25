@@ -50,9 +50,16 @@
           }else if(o===pcb){
             layer(pcb,0,()=>{
               rect(-36,-4,12,8,.7,'#b2afa7');rect(-27,-10,54,20,2,'#226845');
+              if(!up&&rearTexture.image){c.save();c.clip();c.scale(-1,1);c.drawImage(rearTexture.image,-27,-10,54,20);c.restore()}
               if(boardTexture.image&&up){c.save();c.clip();c.drawImage(boardTexture.image,348,131,1572,533,-27,-10,54,20);c.restore()}
             })
           }else{
+            const moduleView=()=>layer(strip,-2.3,()=>{
+              rect(-10.5,-1.8,7.6,3.85,.22,'#16634d');
+              for(const sign of [-1,1])rect(-7.36+sign*2.36,-.55,1.32,1.32,.33,shine.visible?(sign>0?'#ff635e':'#9667fc'):'#e4e2db');
+              rect(-7.5,-.7,1.6,1.6,.18,'#122228');rect(-7.12,-.32,.84,.84,.4,'#738aa8')
+            });
+            if(up&&optics.visible)moduleView();
             if(shine.visible&&state===1){
               c.setTransform(1,0,0,1,0,0);
               for(const s of [-1,1]){
@@ -72,6 +79,7 @@
                 if(state===1&&q>0){line(15.6,0,12,z,.42,'#0abaa3');line(12,z,12+(x-12)*q,z,.42,'#0abaa3')}
               }
             })
+            if(!up&&optics.visible)moduleView();
           }
         }
         if(swab.visible){
@@ -175,6 +183,12 @@
   rounded(pcb,mat(0x226845),53.6,20,.64,2.1,0,-.32,0);
   const boardTexture=tex('assets/board.webp');
   const face=rounded(pcb,new T.MeshBasicMaterial({map:boardTexture}),53.53,19.94,.02,2.1,0,.061,0,0);
+  const rearTexture=tex('assets/pcb-rear.svg');
+  const rear=rounded(pcb,new T.MeshBasicMaterial({map:rearTexture}),53.53,19.94,.02,2.1,0,-.705,0,0);
+  const rearUV=rear.geometry.attributes.uv,rearPos=rear.geometry.attributes.position;
+  for(let i=0;i<rearUV.count;i++){
+    rearUV.setXY(i,.5-rearPos.getX(i)/53.53,.5-rearPos.getZ(i)/19.94);
+  }
   const uv=face.geometry.attributes.uv,pos=face.geometry.attributes.position;
   for(let i=0;i<uv.count;i++){
     const a=pos.getX(i)/53.53+.5,b=pos.getZ(i)/19.94+.5;
@@ -225,16 +239,23 @@
     channels.push(flow.geometry)
   }
   const drop=sphere(strip,finish(mat(0x2ccabd,.24,.09,{transparent:true,opacity:.89}),.98,6),1,15.74,.91,0);
-  const shine=group(strip);
+  const shine=group(strip),optics=group(strip);
+  rounded(optics,mat(0x165941),7.6,3.85,.32,.26,-6.7,-2.82,.12);
+  for(const side of [-1,1]){
+    box(optics,ink,.16,1.45,2.65,-6.7+side*1.24,-1.92,.12);
+    box(optics,silver,1.65,.19,1.65,-6.7+side*2.36,-2.56,.12);
+    disc(optics,pearl,.66,.52,-6.7+side*2.36,-2.22,.12);
+  }
+  disc(optics,mat(0x344969,.32,.14),.52,.1,-6.7,-1.94,.12);
   for(const sign of [-1,1]){
     const lamp=flat(sign===1?0xff5e55:0x8854fa);
-    disc(shine,lamp,.66,.55,-6.7+sign*2.36,-2.23,.12);
+    disc(shine,lamp,.675,.56,-6.7+sign*2.36,-2.23,.12);
     const ray=new T.CurvePath();
     ray.add(new T.LineCurve3(V(-6.7+sign*2.36,-2,.12),V(-6.7+sign*.9,.48,.12)));
     ray.add(new T.LineCurve3(V(-6.7+sign*.9,.48,.12),V(-6.7,-2,.12)));
     mesh(shine,new T.TubeGeometry(ray,20,.10,8,false),lamp,0,0,0)
   }
-  box(shine,ink,1.5,.7,1.5,-6.7,-2.3,.12);
+  box(optics,ink,1.5,.7,1.5,-6.7,-2.3,.12);
   const bud=sphere(swab,mat(0xfffcf4,0,.92),1.05,0,2,0);bud.scale.y=2.35;
   disc(swab,pearl,.42,28,0,18,0);swab.rotation.z=-.84;
 
@@ -285,7 +306,7 @@
     swab.visible=close&&p<.83;
     swab.position.set(15.74+6*(1-ease(p/.38))+9*ease((p-.48)/.35),.92+7*(1-ease(p/.38))+9*ease((p-.48)/.35),0);
     drop.visible=close;drop.scale.setScalar(.01+ease((p-.27)/.15)*(.98-.67*ease((p-.5)/.3)));
-    shine.visible=close&&p>.77;
+    optics.visible=close;shine.visible=close&&p>=.95;
     channels.forEach((geo,i)=>geo.setDrawRange(0,Math.floor(clamp((p-.39)/(i?.56:.37))*64)*48));
     well.material.color.set(close&&p>.84?0x179d91:0x78b6bb);
     aura.material.opacity=state===0?ease((p-.8)/.2):1;
@@ -295,7 +316,7 @@
     let scale=Math.max(width,height*aspect)/zoom;
     camera.left=-scale/2;camera.right=scale/2;camera.top=scale/2/aspect;camera.bottom=-camera.top;camera.updateProjectionMatrix();
     let target=V(close?1:state===0?13-8*p:5,0,0);
-    let a=(close?-.17:state===2?-.38:.46)+yaw,b=clamp((close?.88-.52*ease((p-.8)/.2):state===0?.79:.54)+elevation,-1.53,1.53);
+    let a=(close?-.17:state===2?-.38:.46)+yaw,b=clamp((close?.49-.19*ease((p-.8)/.2):state===0?.79:.54)+elevation,-1.53,1.53);
     camera.position.copy(target).addScaledVector(V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)),160);
     camera.lookAt(target);camera.updateMatrixWorld();renderer.render(scene,camera)
   }
@@ -334,10 +355,10 @@
     const rect=cv.getBoundingClientRect();
     raycaster.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-2*(e.clientY-rect.top)/rect.height),camera);
     const surfaces=[top,bottom,pcb,strip,swab].filter(g=>g.visible);
-    const hit=raycaster.intersectObjects(surfaces,true).find(x=>x.object.parent!==shine||shine.visible);
+    const hit=raycaster.intersectObjects(surfaces,true).find(x=>x.object.parent.visible);
     selected='';
     if(hit){let m=hit.object;
-      selected=m===plug||(m.parent===pcb&&hit.point.x<-27)?'usb':m.parent===strip?'strip':m.parent===swab?'fluid':m.parent===shine?'light':m.parent===pcb?'board':'cover';
+      selected=m===plug||(m.parent===pcb&&hit.point.x<-27)?'usb':m.parent===strip?'strip':m.parent===swab?'fluid':(m.parent===shine||m.parent===optics)?'light':m.parent===pcb?'board':'cover';
     }
     labels()
   }
