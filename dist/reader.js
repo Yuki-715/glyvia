@@ -195,6 +195,37 @@
     uv.setXY(i,(350+a*1551+b*(a*63-18))/2048,1-(108+a*28+b*(554-a*24))/788);
   }
   const solder=mat(0xb5ad94,.66),chip=mat(0x282a28,.12,.6);
+  // Rear view in the original artwork's pixel coordinates, USB on the right.
+  const rearParts=new Map(), ceramic=mat(0xb69f60,.23,.44), tin=mat(0xdadcd8,.78,.25);
+  function component(m,u,v,w,d,h,offset=0){
+    if(!rearParts.has(m))rearParts.set(m,[]);
+    rearParts.get(m).push([u,v,w,d,h,offset])
+  }
+  for(const [u,v,w,d,pins,h] of [[384,192,39,85,3,1.1],[370,314,39,85,3,1.1],[203,398,39,85,3,1.1],[555,217,84,46,5,1.05],[381,556,90,89,8,1.35],[196,575,86,39,3,1.1],[1262,597,46,86,5,1.05],[1521,414,49,85,6,1.15]]){
+    const x=(913-u)*53.53/1550,z=(v-415)*19.94/570;
+    rounded(pcb,chip,w*.0345,d*.035,h-.13,.11,x,-.815-h/2,z,.055);
+    disc(pcb,mat(0x525659),.086,.022,x+w*.011,-.84-h,z-d*.011);
+    const side=w<d;
+    for(const s of [-1,1]){
+      const n=s===1?Math.ceil(pins/2):Math.floor(pins/2);
+      for(let k=0;k<n;k++){
+        const a=(k-(n-1)/2)*(n===4?19:n===1?0:57/(n-1));
+        component(tin,u+(side?s*(w/2+8):a),v+(side?a:s*(d/2+8)),side?20:8,side?8:20,.17);
+        component(tin,u+(side?s*w/2:a),v+(side?a:s*d/2),side?6:8,side?8:6,.52);
+      }
+    }
+  }
+  for(const [u,v,vertical,large] of [[205,314,0,1],[296,394,0,1],[463,177],[623,194],[624,253],[624,283],[677,283],[678,317],[485,361],[495,426,1],[549,413],[549,445],[385,451],[316,486],[299,435],[300,611],[290,658,0,1],[495,629,1],[546,613],[546,645],[1147,334],[1193,437],[1175,472],[1066,571],[1157,616,1],[1187,616,1],[1326,609,1],[1382,616,1,1],[1286,249],[1340,249],[1403,259],[1455,309,1,1],[1520,334],[1521,514]]){
+    const a=large?48:29,b=large?27:14,h=large?.78:.48;
+    component(large?chip:ceramic,u,v,vertical?b:a,vertical?a:b,h);
+    for(const s of [-1,1])component(tin,u+(vertical?0:s*a*.44),v+(vertical?s*a*.44:0),vertical?b+1:a*.22,vertical?a*.22:b+1,h+.025)
+  }
+  for(const u of [1225,1301,1377,1453,1529,1523])component(tin,u,u===1523?254:187,45,27,.14);
+  for(const [material,parts] of rearParts){
+    const batch=new T.InstancedMesh(new T.BoxGeometry(),material,parts.length);
+    parts.forEach(([u,v,w,d,h,off],i)=>batch.setMatrixAt(i,new T.Matrix4().makeScale(w*.03454,h,d*.03498).setPosition((913-u)*.03454,-.715-off-h/2,(v-415)*.03498)));
+    pcb.add(batch)
+  }
   for(const [x,z,w,d,count] of [[-13,-1,5.4,5.3,9],[-3.1,.6,7.1,7.1,12],[5,3.7,3,3,5]]){
     box(pcb,chip,w,1.14,d,x,.6,z);disc(pcb,mat(0x727372),.21,.04,x-w*.34,1.2,z-d*.33);
     for(let i=0;i<count;i++)for(const sign of [-1,1]){
